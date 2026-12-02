@@ -3,409 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FNU Ramyashree — Data Scientist / ML Engineer</title>
-<meta name="description" content="FNU Ramyashree: data scientist and ML engineer. Production ML, explainable deep learning, and the math behind transformers and modern ML. M.S. Data Science, Northeastern University, May 2027.">
+<title>FNU Ramyashree — Data Scientist & ML Engineer</title>
+<meta name="description" content="FNU Ramyashree: data scientist and ML engineer. Production ML, explainable deep learning, generative models, and the math behind transformers. M.S. Data Science, Northeastern University, May 2027.">
+<meta name="theme-color" content="#0c0e12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,650;1,7..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <style>
   :root {
-    --bg: #f6f7f9; --surface: #ffffff; --ink: #1b2430; --muted: #586474; --line: #dde2e8;
-    --accent: #0e6a6a; --ochre: #a86d12; --heat-lo: #eef4f4; --heat-hi: #0e6a6a;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #11171e; --surface: #18202a; --ink: #e6eaf0; --muted: #9aa6b3; --line: #2a3440;
-      --accent: #5bbdbd; --ochre: #e2a64e; --heat-lo: #1c2630; --heat-hi: #5bbdbd;
-      color-scheme: dark;
-    }
+    --bg: #0c0e12; --surface: #13171d; --raise: #1a2028; --ink: #e8eaee; --muted: #8f99a6; --line: #252c36;
+    --teal: #5ec4c0; --ochre: #e6a84f; --heat-lo: #17202a; --heat-hi: #5ec4c0;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter Tight", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.6; }
-  a { color: var(--accent); text-underline-offset: 3px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+  a { color: var(--teal); text-underline-offset: 3px; }
   a:hover { color: var(--ochre); }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
-  .page { display: grid; grid-template-columns: 90px minmax(0, 760px); gap: 40px; max-width: 920px; margin: 0 auto; padding: 72px 24px 96px; }
-  .trace { position: sticky; top: 40px; height: calc(100vh - 80px); }
-  .trace svg { width: 100%; height: 100%; display: block; }
-  .trace .axis { stroke: var(--line); stroke-width: 1; }
-  .trace .actual { fill: none; stroke: var(--muted); stroke-width: 1.4; opacity: .55; }
-  .trace .pred { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease-out .3s forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .trace .pred { animation: none; stroke-dashoffset: 0; } }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; border-radius: 3px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ochre); color: var(--bg); padding: 6px 12px; z-index: 20; }
+  .skip:focus { left: 12px; }
 
-  h1, h2, h3 { font-family: "Literata", Georgia, serif; font-weight: 650; line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); letter-spacing: -0.01em; }
-  .role { font-family: "Literata", Georgia, serif; font-weight: 500; font-size: 1.35rem; color: var(--muted); margin: 12px 0 22px; }
-  .hero-eq { margin: 28px 0 8px; padding: 22px 24px; background: var(--surface); border-left: 3px solid var(--accent); font-size: 1.35rem; overflow-x: auto; }
-  .hero-cap { color: var(--muted); font-size: .92rem; margin: 0 0 22px; }
-  .intro p { max-width: 62ch; margin: 0 0 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-weight: 500; }
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(12,14,18,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .mark { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  .mark span { color: var(--teal); }
+  .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; font-size: .93rem; }
+  .nav a.l { color: var(--muted); text-decoration: none; }
+  .nav a.l:hover { color: var(--ink); }
 
-  section { margin-top: 76px; }
-  h2 { font-size: 1.65rem; margin-bottom: 10px; }
-  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 26px; }
-  h3 { font-size: 1.22rem; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .label { font-family: var(--mono); font-size: .82rem; color: var(--teal); margin: 0 0 14px; }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.15; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4.2vw, 2.9rem); letter-spacing: -0.01em; margin-bottom: 28px; max-width: 22ch; }
+  h3 { font-family: var(--sans); font-size: 1.2rem; }
+  section { padding: 96px 0 0; }
 
-  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px; margin: 0 0 28px; }
-  .demo p { max-width: 64ch; }
-  .eq { overflow-x: auto; padding: 4px 0; }
-  .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin: 14px 0 18px; }
-  .controls label { font-size: .95rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
-  .controls output { color: var(--ink); font-weight: 600; min-width: 3.5em; display: inline-block; }
-  input[type=range] { accent-color: var(--accent); width: 170px; }
-  button { font: inherit; font-size: .92rem; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; min-height: calc(100vh - 62px); padding: 48px 0 32px; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .hero .role { font-size: 1.25rem; color: var(--muted); margin: 18px 0 26px; }
+  .hero > *, .about > *, .gdwrap > *, .grid > *, .notes > *, .heatpair > * { min-width: 0; }
+  .hero .eq { color: var(--ink); font-size: 1.1rem; overflow-x: auto; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-weight: 500; }
+  .viz { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .viz canvas { width: 100%; aspect-ratio: 5 / 6; display: block; }
+  .viz-cap { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-top: 10px; }
+  .viz-cap b { color: var(--ochre); font-weight: 400; }
+
+  /* about + now */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
+  .about p { margin: 0 0 16px; max-width: 60ch; font-size: 1.08rem; }
+  .now { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; align-self: start; }
+  .now h3 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin-bottom: 12px; }
+  .now ul { margin: 0; padding-left: 1.1em; color: var(--ink); }
+  .now li { margin-bottom: 8px; }
+
+  /* journey */
+  .journey { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .journey li { position: relative; padding: 0 0 34px 30px; }
+  .journey li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--teal); }
+  .journey li.cur::before { background: var(--teal); }
+  .journey .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  .journey h3 { margin: 4px 0 6px; }
+  .journey .org { color: var(--muted); font-weight: 400; }
+  .journey p { margin: 0; max-width: 64ch; color: var(--ink); }
+
+  /* work */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; }
+  .card .meta { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 6px 0 14px; }
+  .card p { margin: 0 0 12px; font-size: .97rem; }
+  .card .num { font-family: var(--serif); font-size: 1.9rem; color: var(--ochre); line-height: 1.1; margin: auto 0 4px; padding-top: 10px; }
+  .card .num-l { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+
+  /* math */
+  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 28px; margin-bottom: 24px; }
+  .demo p { max-width: 66ch; }
+  .eqb { overflow-x: auto; padding: 4px 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin: 16px 0 20px; }
+  .controls label { font-size: .93rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .controls output { color: var(--ink); font-weight: 600; min-width: 3.5em; display: inline-block; font-variant-numeric: tabular-nums; }
+  input[type=range] { accent-color: var(--teal); width: 170px; }
+  button { font: inherit; font-size: .9rem; color: var(--teal); background: transparent; border: 1px solid var(--teal); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
   button:hover { color: var(--ochre); border-color: var(--ochre); }
-
-  .heatpair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .heatpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .heat { overflow-x: auto; }
-  .heat h4 { font-size: .95rem; font-weight: 600; margin: 0 0 8px; }
-  .heat table { border-collapse: collapse; font-size: .78rem; }
-  .heat th { font-weight: 500; color: var(--muted); padding: 2px 6px; text-align: right; }
+  .heat h4 { font-size: .92rem; font-weight: 600; margin: 0 0 8px; }
+  .heat table { border-collapse: collapse; font-size: .76rem; }
+  .heat th { font-weight: 400; color: var(--muted); padding: 2px 6px; text-align: right; }
   .heat thead th { text-align: center; }
-  .heat td { width: 46px; height: 34px; text-align: center; font-variant-numeric: tabular-nums; border: 1px solid var(--bg); }
-  .stat { font-size: .92rem; color: var(--muted); margin-top: 8px; }
+  .heat td { width: 46px; height: 34px; text-align: center; font-variant-numeric: tabular-nums; border: 1px solid var(--surface); }
+  .stat { font-size: .9rem; color: var(--muted); margin-top: 8px; }
   .stat b { color: var(--ink); }
-
-  canvas { width: 100%; max-width: 520px; aspect-ratio: 1 / 1; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
-  .gd-status { font-size: .95rem; margin-top: 10px; }
+  .gdwrap { display: grid; grid-template-columns: minmax(0, 480px) 1fr; gap: 28px; align-items: start; }
+  #gd { width: 100%; aspect-ratio: 1 / 1; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  .gd-status { font-size: .95rem; }
   .gd-status .bad { color: var(--ochre); font-weight: 600; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; overflow: hidden; }
+  .note .where { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 6px 0 10px; }
+  .note p { margin: 10px 0 0; font-size: .95rem; }
+  .note .eqb { font-size: .92rem; }
 
-  .notes { display: grid; gap: 0; }
-  .note { border-top: 1px solid var(--line); padding: 22px 0; }
-  .note:last-child { border-bottom: 1px solid var(--line); }
-  .note .where { color: var(--muted); font-size: .9rem; margin: 2px 0 10px; }
-  .note p { margin: 8px 0 0; max-width: 64ch; }
+  /* toolkit */
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tool { border-top: 1px solid var(--line); padding-top: 16px; }
+  .tool h3 { font-size: 1rem; margin-bottom: 10px; }
+  .tool p { margin: 0; color: var(--muted); font-size: .95rem; }
 
-  .work { border-top: 1px solid var(--line); padding: 26px 0; }
-  .work:last-child { border-bottom: 1px solid var(--line); }
-  .work .meta { color: var(--muted); font-size: .92rem; margin: 4px 0 12px; }
-  .work p { margin: 0 0 10px; max-width: 64ch; }
-  .result { font-weight: 600; color: var(--ochre); }
-  .work .tools { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+  .pubs { margin: 0; padding-left: 1.1em; }
+  .pubs li { margin-bottom: 12px; max-width: 72ch; }
 
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .timeline li:last-child { border-bottom: 1px solid var(--line); }
-  .when { color: var(--muted); font-size: .92rem; padding-top: 2px; }
-  .org { color: var(--muted); }
-  .plain { margin: 0; padding-left: 1.1em; }
-  .plain li { margin-bottom: 10px; max-width: 66ch; }
-  footer { margin-top: 80px; color: var(--muted); font-size: .9rem; }
+  .contact { padding-bottom: 96px; }
+  .contact .big { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 22px 0 40px; }
 
-  @media (max-width: 760px) {
-    .page { grid-template-columns: 1fr; padding-top: 48px; }
-    .trace { display: none; }
+  @media (max-width: 900px) {
+    .nav-in { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hero, .about, .gdwrap { grid-template-columns: 1fr; }
+    .grid, .tools, .notes { grid-template-columns: 1fr; }
     .heatpair { grid-template-columns: 1fr; }
-    .timeline li { grid-template-columns: 1fr; gap: 2px; }
-    .hero-eq { font-size: 1.05rem; }
+    .hero { min-height: auto; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <aside class="trace" aria-hidden="true">
-    <svg viewBox="0 0 90 700" preserveAspectRatio="none">
-      <line class="axis" x1="10" y1="10" x2="10" y2="690"/>
-      <path class="actual" d="M50 10 C 42 60, 60 90, 48 140 S 34 210, 54 260 S 70 330, 52 380 S 30 450, 48 500 S 68 580, 56 630 S 42 670, 50 690"/>
-      <path class="pred" d="M52 10 C 44 62, 58 92, 47 142 S 36 212, 53 262 S 68 328, 51 382 S 32 452, 49 502 S 66 578, 55 632 S 44 672, 51 690"/>
-    </svg>
-  </aside>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="mark" href="#top">FNU Ramyashree<span>.</span></a>
+    <ul>
+      <li><a class="l" href="#work">Work</a></li>
+      <li><a class="l" href="#math">Math</a></li>
+      <li><a class="l" href="#journey">Journey</a></li>
+      <li><a class="l" href="#toolkit">Toolkit</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <main>
-    <header class="intro">
-      <h1>FNU Ramyashree</h1>
-      <p class="role">Data Scientist / ML Engineer</p>
-      <div class="hero-eq" aria-label="Scaled dot-product attention formula">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V$$</div>
-      <p class="hero-cap">The core of every transformer. Below, you can see why the \(\sqrt{d_k}\) matters.</p>
-      <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance. I am completing an M.S. in Data Science at Northeastern University (GPA 3.83) and graduate in May 2027.</p>
-      <p>I like understanding models from the math up: what each equation does, why it is there, and what happens when you change it.</p>
-      <nav class="links" aria-label="Contact and profiles">
-        <a href="resume.pdf">Resume (PDF)</a>
-        <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
-        <a href="https://github.com/RamyashreeDS">GitHub</a>
-        <a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a>
-      </nav>
+<main id="main">
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div>
+        <p class="label">data scientist &amp; ML engineer</p>
+        <h1>FNU Ramyashree</h1>
+        <p class="role">I build machine learning systems people rely on, and I like knowing the math underneath them.</p>
+        <div class="eq">\(q(x_t\mid x_0)=\mathcal{N}\!\big(\sqrt{\bar\alpha_t}\,x_0,\;(1-\bar\alpha_t)I\big)\)</div>
+        <div class="hero-links">
+          <a href="resume.pdf">Resume (PDF)</a>
+          <a href="https://github.com/RamyashreeDS">GitHub</a>
+          <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
+          <a href="mailto:ramyashreesde96@gmail.com">Email</a>
+        </div>
+      </div>
+      <figure class="viz" style="margin:0">
+        <canvas id="hero" width="500" height="600" role="img" aria-label="Animation of a noisy signal being denoised into a well-log curve, showing a diffusion model's reverse process"></canvas>
+        <figcaption class="viz-cap"><span id="tlabel">t = 1000</span><span>noise <b>→</b> signal</span></figcaption>
+      </figure>
     </header>
 
-    <section id="transformer" aria-labelledby="tr-h">
-      <h2 id="tr-h">Inside the transformer</h2>
-      <p class="lede">Two interactive notes. Change the inputs and watch the math respond.</p>
-
-      <div class="demo">
-        <h3>Why attention divides by \(\sqrt{d_k}\)</h3>
-        <p>If the entries of a query \(q\) and a key \(k\) are independent with mean 0 and variance 1, their dot product has variance \(d_k\):</p>
-        <div class="eq">$$\operatorname{Var}(q\cdot k)=\sum_{i=1}^{d_k}\operatorname{Var}(q_i k_i)=d_k$$</div>
-        <p>As \(d_k\) grows, raw scores spread out, and softmax pushes almost all weight onto one token. Its gradients then vanish. Dividing by \(\sqrt{d_k}\) brings the variance back to 1. The matrices below use random queries and keys for five tokens.</p>
-        <div class="controls">
-          <label for="dk">Head dimension \(d_k\) <input id="dk" type="range" min="1" max="9" step="1" value="6"><output id="dkOut">64</output></label>
-          <button id="reseed" type="button">New random vectors</button>
+    <section id="about" aria-labelledby="about-h">
+      <p class="label">about</p>
+      <h2 id="about-h">From production risk models to the math of modern AI.</h2>
+      <div class="about">
+        <div>
+          <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance, at Capgemini and Société Générale.</p>
+          <p>I am now completing an M.S. in Data Science at Northeastern University (GPA 3.83), where I work as a research assistant on explainable ML for subsurface pore pressure prediction. My recent work spans LLM and RAG systems, generative models, and explainable deep learning.</p>
         </div>
-        <div class="heatpair">
-          <div class="heat"><h4>Without scaling: softmax\((QK^\top)\)</h4><div id="heatRaw"></div><div class="stat" id="statRaw"></div></div>
-          <div class="heat"><h4>With scaling: softmax\((QK^\top/\sqrt{d_k})\)</h4><div id="heatScaled"></div><div class="stat" id="statScaled"></div></div>
-        </div>
-      </div>
-
-      <div class="demo">
-        <h3>Multi-head attention and positions</h3>
-        <p>Each head projects the input into its own query, key, and value space, so different heads can attend to different relationships. The outputs are concatenated and projected back:</p>
-        <div class="eq">$$\operatorname{head}_i=\operatorname{Attention}\!\left(QW_i^{Q},\,KW_i^{K},\,VW_i^{V}\right),\qquad \operatorname{MultiHead}(Q,K,V)=\operatorname{Concat}(\operatorname{head}_1,\dots,\operatorname{head}_h)\,W^{O}$$</div>
-        <p>Attention by itself treats a sequence as a set, so the original transformer adds sinusoidal positional encodings to the token embeddings:</p>
-        <div class="eq">$$PE_{(pos,\,2i)}=\sin\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right),\qquad PE_{(pos,\,2i+1)}=\cos\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)$$</div>
-      </div>
-    </section>
-
-    <section id="optimization" aria-labelledby="opt-h">
-      <h2 id="opt-h">Optimization, from the ground up</h2>
-      <div class="demo">
-        <h3>Gradient descent on a ridge loss</h3>
-        <p>My research uses Ridge regression as the meta-learner that combines five base models. Ridge adds an \(\ell_2\) penalty to least squares, which has a closed-form solution:</p>
-        <div class="eq">$$\mathcal{L}(w)=\lVert y-Xw\rVert_2^2+\lambda\lVert w\rVert_2^2,\qquad w^{*}=\left(X^{\top}X+\lambda I\right)^{-1}X^{\top}y$$</div>
-        <p>Gradient descent reaches the same point step by step, \(w_{t+1}=w_t-\eta\nabla\mathcal{L}(w_t)\). On a quadratic loss of the form \((w-w^{*})^{\top}H\,(w-w^{*})\), each step shrinks the error along an eigen-direction by a factor of \(1-2\eta h\). So it diverges once \(\eta\) passes \(1/h_{\max}\). A larger \(\lambda\) adds to every eigenvalue, which makes the bowl rounder but also lowers that threshold.</p>
-        <div class="controls">
-          <label for="eta">Learning rate \(\eta\) <input id="eta" type="range" min="0.02" max="0.7" step="0.01" value="0.18"><output id="etaOut">0.18</output></label>
-          <label for="lam">Ridge penalty \(\lambda\) <input id="lam" type="range" min="0" max="2" step="0.05" value="0.2"><output id="lamOut">0.20</output></label>
-          <button id="run" type="button">Run again</button>
-        </div>
-        <canvas id="gd" width="520" height="520" role="img" aria-label="Contour plot of a ridge loss with the gradient descent path"></canvas>
-        <div class="gd-status" id="gdStatus" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="math" aria-labelledby="math-h">
-      <h2 id="math-h">The math behind my work</h2>
-      <p class="lede">Each of these is something I used in a real project.</p>
-      <div class="notes">
-        <div class="note">
-          <h3>Shapley values, for explaining predictions</h3>
-          <p class="where">Used with SHAP in my pore-pressure research</p>
-          <div class="eq">$$\phi_i=\sum_{S\subseteq F\setminus\{i\}}\frac{|S|!\,\left(|F|-|S|-1\right)!}{|F|!}\Big[f\!\left(S\cup\{i\}\right)-f(S)\Big]$$</div>
-          <p>A feature’s contribution is its average marginal effect across every possible order of adding features. I used it to find which physics-informed features stayed reliable from one well to another.</p>
-        </div>
-        <div class="note">
-          <h3>Variational autoencoders and the ELBO</h3>
-          <p class="where">Used to generate synthetic training data in my research</p>
-          <div class="eq">$$\log p_\theta(x)\;\ge\;\mathbb{E}_{q_\phi(z\mid x)}\!\left[\log p_\theta(x\mid z)\right]-D_{\mathrm{KL}}\!\left(q_\phi(z\mid x)\,\Vert\,p(z)\right),\qquad z=\mu+\sigma\odot\varepsilon,\;\varepsilon\sim\mathcal{N}(0,I)$$</div>
-          <p>Training maximizes this lower bound on the data likelihood. The reparameterization trick keeps sampling differentiable so the encoder can learn by backpropagation.</p>
-        </div>
-        <div class="note">
-          <h3>Diffusion models</h3>
-          <p class="where">Used to generate synthetic training data in my research</p>
-          <div class="eq">$$q(x_t\mid x_0)=\mathcal{N}\!\left(x_t;\,\sqrt{\bar\alpha_t}\,x_0,\,(1-\bar\alpha_t)I\right),\quad \bar\alpha_t=\prod_{s=1}^{t}(1-\beta_s),\qquad \mathcal{L}=\mathbb{E}\left\lVert\varepsilon-\varepsilon_\theta(x_t,t)\right\rVert^2$$</div>
-          <p>The forward process adds Gaussian noise on a fixed schedule. The network learns to predict that noise, and running the process in reverse generates new samples.</p>
-        </div>
-        <div class="note">
-          <h3>BM25, for keyword retrieval</h3>
-          <p class="where">One half of MediGuide’s hybrid retrieval, alongside PubMedBERT embeddings</p>
-          <div class="eq">$$\operatorname{score}(D,Q)=\sum_{q_i\in Q}\operatorname{IDF}(q_i)\cdot\frac{f(q_i,D)\,(k_1+1)}{f(q_i,D)+k_1\!\left(1-b+b\,\frac{|D|}{\operatorname{avgdl}}\right)}$$</div>
-          <p>Term frequency saturates through \(k_1\), and \(b\) controls how much longer documents are penalized.</p>
-        </div>
-        <div class="note">
-          <h3>Measuring what retrieval gets right</h3>
-          <p class="where">How I evaluated MediGuide: MRR 0.576, Recall@5 0.55</p>
-          <div class="eq">$$\operatorname{MRR}=\frac{1}{|Q|}\sum_{i=1}^{|Q|}\frac{1}{\operatorname{rank}_i},\qquad \operatorname{Recall@}k=\frac{\left|\text{relevant}\cap\text{top-}k\right|}{\left|\text{relevant}\right|}$$</div>
-        </div>
-        <div class="note">
-          <h3>Model fit and anomaly detection</h3>
-          <p class="where">R² for my research results, and z-scores for MediGuide’s vital-sign checks</p>
-          <div class="eq">$$R^2=1-\frac{\sum_i (y_i-\hat y_i)^2}{\sum_i (y_i-\bar y)^2},\qquad z=\frac{x-\mu}{\sigma}$$</div>
-        </div>
+        <aside class="now" aria-labelledby="now-h">
+          <h3 id="now-h">Now</h3>
+          <ul>
+            <li>Finishing my M.S. in Data Science, graduating May 2027</li>
+            <li>Research assistant at Northeastern</li>
+            <li>First-author paper under review at ACM SIGSPATIAL 2026</li>
+            <li>Looking for full-time data science and ML roles starting June 2027</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <section id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Selected work</h2>
-      <article class="work">
-        <h3>MediGuide: an agentic AI patient discharge companion</h3>
-        <p class="meta">Project, April 2026</p>
-        <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device through Ollama, so no patient data leaves the machine.</p>
-        <p>An agentic workflow classifies each question’s intent and routes it to the relevant knowledge sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA, and every answer shows its source. It also includes readmission risk scoring and z-score anomaly detection on 7 days of vitals.</p>
-        <p><span class="result">MRR 0.576, Recall@5 0.55</span> on retrieval evaluation.</p>
-        <p class="tools">Python, LLaMA 3.1, Ollama, BM25, PubMedBERT, RAG</p>
-      </article>
-      <article class="work">
-        <h3>Cross-well pore pressure prediction with explainable ML</h3>
-        <p class="meta">Research Assistant, Northeastern University, September 2025 to present</p>
-        <p>An end-to-end ML system that predicts subsurface pore pressure across 21 wells and 267K+ samples. A Ridge stacking ensemble combines Random Forest, XGBoost, CNN, LSTM, and Transformer models.</p>
-        <p>I generated synthetic training data with VAE and diffusion models at 86% fidelity, and used SHAP and LIME to identify physics-informed features that act as spatial invariants for cross-well generalization.</p>
-        <p><span class="result">R² = 0.938 on a blind test well</span>, a 54% RMSE reduction over the best single model.</p>
-        <p class="tools">Python, PyTorch, XGBoost, scikit-learn, SHAP, LIME</p>
-      </article>
-      <article class="work">
-        <h3>Automated quarterly stress-testing pipeline</h3>
-        <p class="meta">Data Scientist, Société Générale, 2022 to 2025</p>
-        <p>I developed a large-scale ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact. I automated the quarterly stress-test pipeline with Databricks, Kedro, MLflow, and Azure, which significantly reduced execution time and made every run fully reproducible.</p>
-        <p>I also designed the Power BI dashboards used by the Asset Risk Committee for quarterly risk assessment.</p>
-        <p><span class="result">2024 Innovation Award</span> for this work.</p>
-        <p class="tools">Databricks, Kedro, MLflow, Azure, Power BI</p>
-      </article>
+      <p class="label">selected work</p>
+      <h2 id="work-h">Things I have built.</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>MediGuide</h3>
+          <p class="meta">Agentic RAG, April 2026</p>
+          <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device, so no patient data leaves the machine.</p>
+          <p>Each question is classified by intent and routed to the right sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA.</p>
+          <p class="num">0.576</p><p class="num-l">MRR, with Recall@5 of 0.55</p>
+          <div class="chips"><span>LLaMA 3.1</span><span>Ollama</span><span>BM25</span><span>PubMedBERT</span></div>
+        </article>
+        <article class="card">
+          <h3>Cross-well pore pressure prediction</h3>
+          <p class="meta">Research, Northeastern University</p>
+          <p>A Ridge stacking ensemble of Random Forest, XGBoost, CNN, LSTM, and Transformer models across 21 wells and 267K+ samples.</p>
+          <p>Synthetic training data from VAE and diffusion models at 86% fidelity, and SHAP and LIME to find physics-informed features that generalize across wells.</p>
+          <p class="num">R² 0.938</p><p class="num-l">on a blind test well, a 54% RMSE reduction</p>
+          <div class="chips"><span>PyTorch</span><span>XGBoost</span><span>VAE</span><span>Diffusion</span><span>SHAP</span></div>
+        </article>
+        <article class="card">
+          <h3>Stress-testing pipeline</h3>
+          <p class="meta">Société Générale, 2022 to 2025</p>
+          <p>An ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact.</p>
+          <p>I automated the quarterly stress test with Databricks, Kedro, MLflow, and Azure, which significantly reduced execution time and made every run fully reproducible.</p>
+          <p class="num">2024</p><p class="num-l">Innovation Award for this work</p>
+          <div class="chips"><span>Databricks</span><span>Kedro</span><span>MLflow</span><span>Azure</span></div>
+        </article>
+      </div>
     </section>
 
-    <section id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
-      <ul class="timeline">
-        <li><span class="when">Sep 2025 – Present</span><div><strong>Research Assistant</strong> <span class="org">Northeastern University, San Jose, CA</span></div></li>
-        <li><span class="when">Dec 2022 – Aug 2025</span><div><strong>Data Scientist</strong> <span class="org">Société Générale, Bengaluru, India</span><br>Built PrevIA, an ML challenger model for the Pricing team validating residual values across 6 European markets.</div></li>
-        <li><span class="when">Aug 2021 – Dec 2022</span><div><strong>Data Scientist</strong> <span class="org">Capgemini, Bengaluru, India</span><br>Built a classifier for SOX user identification with 93% accuracy, and automated data extraction from Oracle, MySQL, and PostgreSQL, cutting manual data preparation time by about 60%.</div></li>
-      </ul>
+    <section id="math" aria-labelledby="math-h">
+      <p class="label">math, made interactive</p>
+      <h2 id="math-h">The equations behind the models.</h2>
+
+      <div class="demo">
+        <h3>Why attention divides by \(\sqrt{d_k}\)</h3>
+        <div class="eqb">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V,\qquad \operatorname{Var}(q\cdot k)=\sum_{i=1}^{d_k}\operatorname{Var}(q_i k_i)=d_k$$</div>
+        <p>If query and key entries are independent with mean 0 and variance 1, their dot product has variance \(d_k\). As \(d_k\) grows, raw scores spread out, softmax puts almost all weight on one token, and its gradients vanish. Dividing by \(\sqrt{d_k}\) brings the variance back to 1. Try it with random queries and keys for five tokens.</p>
+        <div class="controls">
+          <label for="dk">Head dimension \(d_k\) <input id="dk" type="range" min="1" max="9" step="1" value="8"><output id="dkOut">128</output></label>
+          <button id="reseed" type="button">New random vectors</button>
+        </div>
+        <div class="heatpair">
+          <div class="heat"><h4>Without scaling</h4><div id="heatRaw"></div><div class="stat" id="statRaw"></div></div>
+          <div class="heat"><h4>With scaling by \(\sqrt{d_k}\)</h4><div id="heatScaled"></div><div class="stat" id="statScaled"></div></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>Gradient descent on a ridge loss</h3>
+        <div class="eqb">$$\mathcal{L}(w)=\lVert y-Xw\rVert_2^2+\lambda\lVert w\rVert_2^2,\qquad w^{*}=\left(X^{\top}X+\lambda I\right)^{-1}X^{\top}y,\qquad w_{t+1}=w_t-\eta\,\nabla\mathcal{L}(w_t)$$</div>
+        <div class="gdwrap">
+          <canvas id="gd" width="480" height="480" role="img" aria-label="Contour plot of a ridge loss with the gradient descent path"></canvas>
+          <div>
+            <p>My research uses Ridge regression as the meta-learner that combines five base models. On a quadratic loss of the form \((w-w^{*})^{\top}H\,(w-w^{*})\), each step multiplies the error along an eigen-direction by \(1-2\eta h\). So gradient descent diverges once \(\eta\) passes \(1/h_{\max}\). A larger \(\lambda\) adds to every eigenvalue, which makes the bowl rounder but lowers that threshold.</p>
+            <div class="controls">
+              <label for="eta">Learning rate \(\eta\) <input id="eta" type="range" min="0.02" max="0.7" step="0.01" value="0.18"><output id="etaOut">0.18</output></label>
+              <label for="lam">Ridge penalty \(\lambda\) <input id="lam" type="range" min="0" max="2" step="0.05" value="0.2"><output id="lamOut">0.20</output></label>
+              <button id="run" type="button">Run again</button>
+            </div>
+            <div class="gd-status" id="gdStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note"><h3>Shapley values</h3><p class="where">SHAP, in my pore-pressure research</p>
+          <div class="eqb">$$\phi_i=\sum_{S\subseteq F\setminus\{i\}}\frac{|S|!\,(|F|-|S|-1)!}{|F|!}\Big[f(S\cup\{i\})-f(S)\Big]$$</div>
+          <p>A feature’s average marginal contribution across every order of adding features.</p></div>
+        <div class="note"><h3>The VAE evidence lower bound</h3><p class="where">Synthetic data generation in my research</p>
+          <div class="eqb">$$\log p_\theta(x)\ge\mathbb{E}_{q_\phi(z\mid x)}\!\left[\log p_\theta(x\mid z)\right]-D_{\mathrm{KL}}\!\left(q_\phi(z\mid x)\,\Vert\,p(z)\right)$$</div>
+          <p>The reparameterization \(z=\mu+\sigma\odot\varepsilon\) keeps sampling differentiable.</p></div>
+        <div class="note"><h3>Diffusion training objective</h3><p class="where">Synthetic data generation in my research</p>
+          <div class="eqb">$$\bar\alpha_t=\prod_{s=1}^{t}(1-\beta_s),\qquad \mathcal{L}=\mathbb{E}_{x_0,\varepsilon,t}\left\lVert\varepsilon-\varepsilon_\theta(x_t,t)\right\rVert^2$$</div>
+          <p>The network learns to predict the added noise. The animation at the top runs this process in reverse.</p></div>
+        <div class="note"><h3>BM25 scoring</h3><p class="where">Keyword half of MediGuide’s hybrid retrieval</p>
+          <div class="eqb">$$\sum_{q_i\in Q}\operatorname{IDF}(q_i)\,\frac{f(q_i,D)\,(k_1+1)}{f(q_i,D)+k_1\!\left(1-b+b\,\frac{|D|}{\operatorname{avgdl}}\right)}$$</div>
+          <p>\(k_1\) saturates term frequency, and \(b\) penalizes longer documents.</p></div>
+        <div class="note"><h3>Retrieval evaluation</h3><p class="where">MediGuide: MRR 0.576, Recall@5 0.55</p>
+          <div class="eqb">$$\operatorname{MRR}=\frac{1}{|Q|}\sum_{i=1}^{|Q|}\frac{1}{\operatorname{rank}_i},\qquad \operatorname{Recall@}k=\frac{|\text{relevant}\cap\text{top-}k|}{|\text{relevant}|}$$</div></div>
+        <div class="note"><h3>Fit and anomalies</h3><p class="where">R² in my research, z-scores in MediGuide</p>
+          <div class="eqb">$$R^2=1-\frac{\sum_i (y_i-\hat y_i)^2}{\sum_i (y_i-\bar y)^2},\qquad z=\frac{x-\mu}{\sigma}$$</div></div>
+      </div>
+    </section>
+
+    <section id="journey" aria-labelledby="journey-h">
+      <p class="label">journey</p>
+      <h2 id="journey-h">Where I have worked.</h2>
+      <ol class="journey" reversed>
+        <li class="cur"><span class="when">Sep 2025 – Present</span><h3>Research Assistant <span class="org">· Northeastern University, San Jose</span></h3>
+          <p>Explainable ML for cross-well pore pressure prediction. First-author paper under review at ACM SIGSPATIAL 2026, presented at GSA Connects 2026.</p></li>
+        <li><span class="when">Dec 2022 – Aug 2025</span><h3>Data Scientist <span class="org">· Société Générale, Bengaluru</span></h3>
+          <p>Stress-testing models, the PrevIA challenger model for the Pricing team across 6 European markets, and Power BI dashboards for the Asset Risk Committee. Employee of the Year 2023 and Innovation Award 2024.</p></li>
+        <li><span class="when">Aug 2021 – Dec 2022</span><h3>Data Scientist <span class="org">· Capgemini, Bengaluru</span></h3>
+          <p>A classifier for SOX user identification with 93% accuracy, and automated data extraction from Oracle, MySQL, and PostgreSQL that cut manual data preparation time by about 60%.</p></li>
+      </ol>
+    </section>
+
+    <section id="toolkit" aria-labelledby="toolkit-h">
+      <p class="label">toolkit</p>
+      <h2 id="toolkit-h">What I build with.</h2>
+      <div class="tools">
+        <div class="tool"><h3>Languages and data</h3><p>Python, SQL (PostgreSQL, MySQL, Oracle), NoSQL, PySpark, R</p></div>
+        <div class="tool"><h3>Machine learning</h3><p>Regression, classification, clustering, time series forecasting, XGBoost, Random Forest, feature engineering, A/B testing</p></div>
+        <div class="tool"><h3>Deep learning and GenAI</h3><p>PyTorch, Hugging Face, CNN, LSTM, Transformers, VAE, diffusion models, RAG, LangChain, FAISS, embeddings, SHAP and LIME</p></div>
+        <div class="tool"><h3>MLOps and cloud</h3><p>Databricks, MLflow, Kedro, Azure, AWS (S3, Lambda), Docker, FastAPI, GitHub Actions, CI/CD</p></div>
+        <div class="tool"><h3>Visualization</h3><p>Power BI, Tableau, Streamlit, Dash, Plotly</p></div>
+        <div class="tool"><h3>Education</h3><p>M.S. Data Science, Northeastern University (GPA 3.83). B.E. Electronics &amp; Electrical Engineering, VTU.</p></div>
+      </div>
     </section>
 
     <section id="publications" aria-labelledby="pub-h">
-      <h2 id="pub-h">Publications and presentations</h2>
-      <ul class="plain">
+      <p class="label">publications</p>
+      <h2 id="pub-h">Research.</h2>
+      <ul class="pubs">
         <li>Ramyashree et al. “Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026.</li>
         <li>Ramyashree et al. “Cross-well Generalization of ML Models for Subsurface Pore Pressure Prediction: A Comparative Spatial Analysis with Explainability.” Submitted to ACM SIGSPATIAL 2026 (under review).</li>
       </ul>
     </section>
 
-    <section id="awards" aria-labelledby="awards-h">
-      <h2 id="awards-h">Awards and education</h2>
-      <ul class="plain">
-        <li>Employee of the Year, Société Générale, 2023</li>
-        <li>Innovation Award, Société Générale, 2024</li>
-        <li>M.S. in Data Science, Northeastern University, expected May 2027 (GPA 3.83)</li>
-        <li>B.E. in Electronics &amp; Electrical Engineering, Vidhya Vikas Institute of Technology (VTU), India</li>
-      </ul>
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <p class="label">contact</p>
+      <h2 id="contact-h">Let’s talk.</h2>
+      <p class="big"><a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a></p>
+      <p>Based in San Jose, California, and open to relocating anywhere in the United States. Available for full-time roles from June 2027.</p>
     </section>
-
-    <footer><p>Based in San Jose, California. Open to relocating anywhere in the United States.</p></footer>
-  </main>
-</div>
+  </div>
+</main>
+<footer><div class="wrap">© FNU Ramyashree</div></footer>
 
 <script>
 (function () {
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ---------- Hero: reverse diffusion onto a well-log curve ----------
+  (function () {
+    const cv = document.getElementById("hero"), ctx = cv.getContext("2d"), label = document.getElementById("tlabel");
+    const W = cv.width, H = cv.height, N = 260, T = 1000;
+    const x0 = [], eps = [];
+    let s = 11; const r = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+    const g = () => { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+    for (let i = 0; i < N; i++) {
+      const d = i / (N - 1);
+      const v = 0.45 * Math.sin(d * 9.5) + 0.22 * Math.sin(d * 23 + 1) + 0.6 * (d - 0.5) + 0.08 * Math.sin(d * 61);
+      x0.push(v); eps.push(g());
+    }
+    const abar = t => { const b0 = 1e-4, b1 = 0.02; let a = 1; for (let k = 1; k <= t; k += 10) a *= Math.pow(1 - (b0 + (b1 - b0) * k / T), 10); return a; };
+    const AB = []; for (let t = 0; t <= T; t += 10) AB.push(abar(t));
+    function draw(tIdx) {
+      const a = AB[tIdx], sa = Math.sqrt(a), sn = Math.sqrt(1 - a);
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, H - 20); ctx.stroke();
+      const X = v => W / 2 + v * 120, Y = i => 24 + i / (N - 1) * (H - 48);
+      ctx.strokeStyle = css("--line"); ctx.setLineDash([3, 5]); ctx.beginPath();
+      x0.forEach((v, i) => i ? ctx.lineTo(X(v), Y(i)) : ctx.moveTo(X(v), Y(i))); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = css("--teal"); ctx.lineWidth = 2; ctx.globalAlpha = 0.35 + 0.65 * a; ctx.beginPath();
+      x0.forEach((v, i) => { const xt = sa * v + sn * eps[i] * 0.9; i ? ctx.lineTo(X(xt), Y(i)) : ctx.moveTo(X(xt), Y(i)); }); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = css("--ochre");
+      x0.forEach((v, i) => { if (i % 6) return; const xt = sa * v + sn * eps[i] * 0.9; ctx.beginPath(); ctx.arc(X(xt), Y(i), 1.8, 0, 2 * Math.PI); ctx.fill(); });
+      label.textContent = "t = " + tIdx * 10;
+    }
+    if (reduce) { draw(0); return; }
+    let idx = AB.length - 1, dir = -1, hold = 0;
+    function tick() {
+      draw(idx);
+      if (hold > 0) { hold--; }
+      else { idx += dir; if (idx <= 0) { idx = 0; dir = 1; hold = 70; } else if (idx >= AB.length - 1) { idx = AB.length - 1; dir = -1; hold = 20; } }
+      setTimeout(() => requestAnimationFrame(tick), dir < 0 ? 28 : 8);
+    }
+    tick();
+  })();
+
   // ---------- Attention demo ----------
   const tokens = ["patients", "read", "the", "discharge", "notes"];
   const dims = [1, 2, 4, 8, 16, 32, 64, 128, 256];
   let seed = 7;
-  function rng() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
-  function gauss() { let u = 0, v = 0; while (u === 0) u = rng(); v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-  function softmaxRow(r) { const m = Math.max(...r); const e = r.map(x => Math.exp(x - m)); const s = e.reduce((a, b) => a + b, 0); return e.map(x => x / s); }
-  function mix(a, b, t) {
-    const pa = a.match(/\w\w/g).map(h => parseInt(h, 16)), pb = b.match(/\w\w/g).map(h => parseInt(h, 16));
-    return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",") + ")";
-  }
+  const rng = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const gauss = () => { let u = 0; while (u === 0) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); };
+  const softmax = r => { const m = Math.max(...r), e = r.map(x => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map(x => x / t); };
+  const mix = (a, b, t) => { const pa = a.match(/\w\w/g).map(h => parseInt(h, 16)), pb = b.match(/\w\w/g).map(h => parseInt(h, 16)); return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",") + ")"; };
   let Q = [], K = [];
-  function sample(d) { Q = tokens.map(() => Array.from({ length: d }, gauss)); K = tokens.map(() => Array.from({ length: d }, gauss)); }
-  function table(W) {
-    const lo = css("--heat-lo"), hi = css("--heat-hi"), ink = css("--ink");
+  function table(Wm) {
+    const lo = css("--heat-lo").slice(1), hi = css("--heat-hi").slice(1);
     let h = "<table><thead><tr><th></th>" + tokens.map(t => "<th>" + t + "</th>").join("") + "</tr></thead><tbody>";
-    W.forEach((row, i) => {
-      h += "<tr><th scope='row'>" + tokens[i] + "</th>" + row.map(w => {
-        const bg = mix(lo.replace("#", ""), hi.replace("#", ""), w);
-        const fg = w > 0.55 ? css("--bg") : ink;
-        return "<td style='background:" + bg + ";color:" + fg + "'>" + w.toFixed(2) + "</td>";
-      }).join("") + "</tr>";
-    });
+    Wm.forEach((row, i) => { h += "<tr><th scope='row'>" + tokens[i] + "</th>" + row.map(w => "<td style='background:" + mix(lo, hi, w) + ";color:" + (w > 0.55 ? css("--bg") : css("--ink")) + "'>" + w.toFixed(2) + "</td>").join("") + "</tr>"; });
     return h + "</tbody></table>";
   }
-  function avgMax(W) { return W.reduce((a, r) => a + Math.max(...r), 0) / W.length; }
+  const avgMax = Wm => Wm.reduce((a, r) => a + Math.max(...r), 0) / Wm.length;
   function renderAttn() {
     const d = dims[+document.getElementById("dk").value - 1];
     document.getElementById("dkOut").textContent = d;
-    if (!Q.length || Q[0].length !== d) sample(d);
+    if (!Q.length || Q[0].length !== d) { Q = tokens.map(() => Array.from({ length: d }, gauss)); K = tokens.map(() => Array.from({ length: d }, gauss)); }
     const S = Q.map(q => K.map(k => q.reduce((a, qi, i) => a + qi * k[i], 0)));
-    const raw = S.map(softmaxRow), scaled = S.map(r => softmaxRow(r.map(x => x / Math.sqrt(d))));
+    const raw = S.map(softmax), sc = S.map(r => softmax(r.map(x => x / Math.sqrt(d))));
     document.getElementById("heatRaw").innerHTML = table(raw);
-    document.getElementById("heatScaled").innerHTML = table(scaled);
+    document.getElementById("heatScaled").innerHTML = table(sc);
     document.getElementById("statRaw").innerHTML = "Average largest weight per row: <b>" + avgMax(raw).toFixed(2) + "</b>";
-    document.getElementById("statScaled").innerHTML = "Average largest weight per row: <b>" + avgMax(scaled).toFixed(2) + "</b>";
+    document.getElementById("statScaled").innerHTML = "Average largest weight per row: <b>" + avgMax(sc).toFixed(2) + "</b>";
   }
   document.getElementById("dk").addEventListener("input", () => { Q = []; renderAttn(); });
   document.getElementById("reseed").addEventListener("click", () => { seed = Math.floor(Math.random() * 1e9); Q = []; renderAttn(); });
 
   // ---------- Gradient descent demo ----------
-  const cv = document.getElementById("gd"), ctx = cv.getContext("2d");
-  const theta = 0.6, a1 = 2.2, a2 = 0.35;           // eigenvalues of A (data curvature)
-  const w0 = [1.6, 1.1];                             // unregularized optimum
-  const c = Math.cos(theta), s = Math.sin(theta);
-  const toEig = w => [c * w[0] + s * w[1], -s * w[0] + c * w[1]];
-  const fromEig = u => [c * u[0] - s * u[1], s * u[0] + c * u[1]];
-  const scale = 520 / 6, off = 260;                 // world [-3,3] -> canvas
-  const px = w => [off + w[0] * scale, off - w[1] * scale];
-  let anim = null;
-  function solve(lam) {                              // w* = (A + lam I)^-1 A w0 in eigenbasis
-    const u0 = toEig(w0);
-    return fromEig([a1 * u0[0] / (a1 + lam), a2 * u0[1] / (a2 + lam)]);
-  }
-  function grad(w, lam) {                            // 2A(w - w0) + 2 lam w
-    const u = toEig([w[0] - w0[0], w[1] - w0[1]]);
-    const g = fromEig([a1 * u[0], a2 * u[1]]);
-    return [2 * g[0] + 2 * lam * w[0], 2 * g[1] + 2 * lam * w[1]];
-  }
-  function drawBase(lam) {
-    ctx.clearRect(0, 0, 520, 520);
-    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, 520, 520);
+  const cv = document.getElementById("gd"), ctx = cv.getContext("2d"), S = cv.width;
+  const theta = 0.6, a1 = 2.2, a2 = 0.35, w0 = [1.6, 1.1], c = Math.cos(theta), s = Math.sin(theta);
+  const toE = w => [c * w[0] + s * w[1], -s * w[0] + c * w[1]], fromE = u => [c * u[0] - s * u[1], s * u[0] + c * u[1]];
+  const sc = S / 6, off = S / 2, px = w => [off + w[0] * sc, off - w[1] * sc];
+  let timer = null;
+  const solve = lam => { const u = toE(w0); return fromE([a1 * u[0] / (a1 + lam), a2 * u[1] / (a2 + lam)]); };
+  const grad = (w, lam) => { const u = toE([w[0] - w0[0], w[1] - w0[1]]), g = fromE([a1 * u[0], a2 * u[1]]); return [2 * g[0] + 2 * lam * w[0], 2 * g[1] + 2 * lam * w[1]]; };
+  function base(lam) {
+    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, S, S);
     const ws = solve(lam), h1 = a1 + lam, h2 = a2 + lam;
-    ctx.strokeStyle = css("--line"); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, off); ctx.lineTo(520, off); ctx.moveTo(off, 0); ctx.lineTo(off, 520); ctx.stroke();
-    ctx.strokeStyle = css("--muted"); ctx.globalAlpha = 0.55;
-    [0.15, 0.5, 1.1, 2, 3.2, 4.8].forEach(level => {
-      ctx.beginPath();
-      for (let k = 0; k <= 120; k++) {
-        const t = k / 120 * 2 * Math.PI;
-        const u = [Math.sqrt(level / h1) * Math.cos(t), Math.sqrt(level / h2) * Math.sin(t)];
-        const w = fromEig(u), p = px([w[0] + ws[0], w[1] + ws[1]]);
-        k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
-      }
-      ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
-    const p = px(ws); ctx.fillStyle = css("--ochre");
-    ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, off); ctx.lineTo(S, off); ctx.moveTo(off, 0); ctx.lineTo(off, S); ctx.stroke();
+    ctx.strokeStyle = css("--muted"); ctx.globalAlpha = 0.5;
+    [0.15, 0.5, 1.1, 2, 3.2, 4.8].forEach(L => { ctx.beginPath(); for (let k = 0; k <= 120; k++) { const t = k / 60 * Math.PI, w = fromE([Math.sqrt(L / h1) * Math.cos(t), Math.sqrt(L / h2) * Math.sin(t)]), p = px([w[0] + ws[0], w[1] + ws[1]]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); });
+    ctx.globalAlpha = 1; const p = px(ws); ctx.fillStyle = css("--ochre"); ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 2 * Math.PI); ctx.fill();
     return ws;
   }
   function runGD() {
-    if (anim) cancelAnimationFrame(anim);
+    clearTimeout(timer);
     const eta = +document.getElementById("eta").value, lam = +document.getElementById("lam").value;
-    document.getElementById("etaOut").textContent = eta.toFixed(2);
-    document.getElementById("lamOut").textContent = lam.toFixed(2);
-    const ws = drawBase(lam), hmax = a1 + lam, limit = 1 / hmax;
-    let w = [-2.3, -1.9], path = [w], steps = 0, diverged = false;
-    for (let i = 0; i < 60; i++) {
-      const g = grad(w, lam); w = [w[0] - eta * g[0], w[1] - eta * g[1]]; path.push(w);
-      if (Math.abs(w[0]) > 40 || Math.abs(w[1]) > 40) { diverged = true; break; }
-    }
-    const status = document.getElementById("gdStatus");
-    const msg = diverged || eta >= limit
-      ? "<span class='bad'>Diverging:</span> η = " + eta.toFixed(2) + " is above 1/h<sub>max</sub> = " + limit.toFixed(2) + "."
-      : "Converging toward w* = (" + ws[0].toFixed(2) + ", " + ws[1].toFixed(2) + "). Divergence threshold 1/h<sub>max</sub> = " + limit.toFixed(2) + ".";
-    status.innerHTML = msg;
-    const draw = n => {
-      ctx.strokeStyle = css("--accent"); ctx.fillStyle = css("--accent"); ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i <= n && i < path.length; i++) {
-        const p = px(path[i]); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
-      }
-      ctx.stroke();
-      for (let i = 0; i <= n && i < path.length; i++) { const p = px(path[i]); ctx.beginPath(); ctx.arc(p[0], p[1], 2.5, 0, 2 * Math.PI); ctx.fill(); }
-    };
+    document.getElementById("etaOut").textContent = eta.toFixed(2); document.getElementById("lamOut").textContent = lam.toFixed(2);
+    const ws = base(lam), limit = 1 / (a1 + lam);
+    let w = [-2.3, -1.9]; const path = [w]; let div = false;
+    for (let i = 0; i < 60; i++) { const g = grad(w, lam); w = [w[0] - eta * g[0], w[1] - eta * g[1]]; path.push(w); if (Math.abs(w[0]) > 40 || Math.abs(w[1]) > 40) { div = true; break; } }
+    document.getElementById("gdStatus").innerHTML = (div || eta >= limit)
+      ? "<span class='bad'>Diverging.</span> η = " + eta.toFixed(2) + " is above 1/h<sub>max</sub> = " + limit.toFixed(2) + "."
+      : "Converging toward w* = (" + ws[0].toFixed(2) + ", " + ws[1].toFixed(2) + "). The divergence threshold is 1/h<sub>max</sub> = " + limit.toFixed(2) + ".";
+    const draw = n => { ctx.strokeStyle = css("--teal"); ctx.fillStyle = css("--teal"); ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= n && i < path.length; i++) { const p = px(path[i]); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); for (let i = 0; i <= n && i < path.length; i++) { const p = px(path[i]); ctx.beginPath(); ctx.arc(p[0], p[1], 2.5, 0, 2 * Math.PI); ctx.fill(); } };
     if (reduce) { draw(path.length); return; }
-    let n = 0;
-    const tick = () => { drawBase(lam); draw(n); n++; if (n <= path.length) anim = requestAnimationFrame(() => setTimeout(tick, 60)); };
-    tick();
+    let n = 0; const tick = () => { base(lam); draw(n); n++; if (n <= path.length) timer = setTimeout(tick, 60); }; tick();
   }
   ["eta", "lam"].forEach(id => document.getElementById(id).addEventListener("input", runGD));
   document.getElementById("run").addEventListener("click", runGD);
 
-  function init() {
+  window.addEventListener("load", () => {
     renderAttn(); runGD();
-    if (window.renderMathInElement) renderMathInElement(document.body, {
-      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }],
-      throwOnError: false
-    });
-  }
-  window.addEventListener("load", init);
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderAttn(); runGD(); });
+    if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+  });
 })();
 </script>
 </body>
