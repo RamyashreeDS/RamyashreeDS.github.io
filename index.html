@@ -166,6 +166,45 @@
   .lb.open { display: flex; }
   .lb img { max-width: min(900px, 100%); max-height: 100%; object-fit: contain; border-radius: 6px; background: #fff; }
   .lb button { position: absolute; top: 16px; right: 16px; color: var(--ink); border-color: var(--line); background: var(--surface); }
+  .proj { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 30px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .proj::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(to right, var(--teal), var(--ochre)); }
+  .proj-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+  .proj-kind { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 0 0 6px; }
+  .proj h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; }
+  .proj-sub { color: var(--muted); font-size: 1.05rem; margin: 6px 0 0; max-width: 56ch; }
+  .proj-link { flex: none; font-size: .9rem; border: 1px solid var(--teal); border-radius: 999px; padding: 5px 14px; text-decoration: none; }
+  .proj-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 26px 0 24px; }
+  .proj-body > * { min-width: 0; }
+  .proj h4 { font-size: .95rem; margin: 0 0 6px; color: var(--teal); font-weight: 600; }
+  .proj-body p { margin: 0 0 18px; font-size: .98rem; }
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .step { position: relative; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; margin-bottom: 18px; }
+  .step span { display: block; font-weight: 600; font-size: .95rem; }
+  .step em { display: block; font-style: normal; color: var(--muted); font-size: .82rem; }
+  .step:not(.end)::after { content: ""; position: absolute; left: 22px; bottom: -19px; width: 2px; height: 18px; background: linear-gradient(var(--teal), var(--teal)) no-repeat; background-size: 2px 0; }
+  .step.end { border-color: var(--teal); }
+  .step.end span { color: var(--teal); }
+  .stack { display: flex; flex-direction: column; align-items: stretch; }
+  .stack-base { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .stack-base span { background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 10px 4px; text-align: center; font-size: .8rem; font-weight: 600; }
+  .stack-lines { width: 100%; height: 60px; display: block; }
+  .stack-lines path { fill: none; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 120; stroke-dashoffset: 120; vector-effect: non-scaling-stroke; }
+  .stack-meta, .stack-out { align-self: center; text-align: center; }
+  .stack-meta span { display: inline-block; background: var(--raise); border: 1px solid var(--teal); color: var(--teal); border-radius: 8px; padding: 10px 18px; font-weight: 600; }
+  .stack-out { margin-top: 18px; }
+  .stack-out span { display: block; color: var(--muted); font-size: .85rem; }
+  .stack-out b { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; color: var(--ochre); }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 20px; }
+  .metrics div { min-width: 0; }
+  .metrics b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: var(--ochre); line-height: 1.1; }
+  .metrics span { font-size: .84rem; color: var(--muted); }
+  #projects.go .step:not(.end)::after { transition: background-size .35s ease-out; background-size: 2px 100%; }
+  #projects.go .step:nth-child(1)::after { transition-delay: .1s; } #projects.go .step:nth-child(2)::after { transition-delay: .4s; }
+  #projects.go .step:nth-child(3)::after { transition-delay: .7s; } #projects.go .step:nth-child(4)::after { transition-delay: 1s; }
+  #projects.go .step:nth-child(5)::after { transition-delay: 1.3s; }
+  #projects.go .stack-lines path { transition: stroke-dashoffset 1s ease-out .3s; stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .step:not(.end)::after { background-size: 2px 100% !important; transition: none !important; } .stack-lines path { stroke-dashoffset: 0 !important; transition: none !important; } }
+  @media (max-width: 900px) { .proj-body { grid-template-columns: 1fr; } .metrics { grid-template-columns: 1fr 1fr; } .proj-top { flex-direction: column; } .stack-base span { font-size: .7rem; padding: 8px 2px; } .proj { padding: 22px; } }
   .nb { margin-bottom: 40px; }
   .nb-head p { max-width: 66ch; color: var(--ink); }
   .nb-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 8px; }
@@ -331,24 +370,77 @@
   <section class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="-1">
     <p class="label">academic projects</p>
     <h2>Things I have built.</h2>
-    <div class="projects">
-      <article class="card">
-        <h3>MediGuide</h3>
-        <p class="meta">Agentic RAG, April 2026</p>
-        <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device through Ollama, so no patient data leaves the machine.</p>
-        <p>Each question is classified by intent and routed to the relevant knowledge sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA, and every answer shows its source. It also includes readmission risk scoring and z-score anomaly detection on 7 days of vitals.</p>
-        <p class="num">0.576</p><p class="num-l">MRR, with Recall@5 of 0.55</p>
-        <div class="chips"><span>LLaMA 3.1</span><span>Ollama</span><span>BM25</span><span>PubMedBERT</span><span>RAG</span></div>
-      </article>
-      <article class="card">
-        <h3>Cross-well pore pressure prediction</h3>
-        <p class="meta">Research, Northeastern University</p>
-        <p>An end-to-end ML system across 21 wells and 267K+ samples. A Ridge stacking ensemble combines Random Forest, XGBoost, CNN, LSTM, and Transformer models.</p>
-        <p>Synthetic training data from VAE and diffusion models at 86% fidelity, and SHAP and LIME to identify physics-informed features that generalize across wells.</p>
-        <p class="num">R² 0.938</p><p class="num-l">on a blind test well, a 54% RMSE reduction</p>
-        <div class="chips"><span>PyTorch</span><span>XGBoost</span><span>VAE</span><span>Diffusion</span><span>SHAP</span><span>LIME</span></div>
-      </article>
-    </div>
+
+    <article class="proj">
+      <div class="proj-top">
+        <div>
+          <p class="proj-kind">Agentic RAG · April 2026</p>
+          <h3>MediGuide</h3>
+          <p class="proj-sub">An agentic AI companion that helps patients understand their hospital discharge notes.</p>
+        </div>
+        <a class="proj-link" href="https://github.com/RamyashreeDS" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="proj-body">
+        <div>
+          <h4>The problem</h4>
+          <p>Discharge instructions are hard for patients to understand, and sending their health information to an external service raises privacy concerns.</p>
+          <h4>What I built</h4>
+          <p>A fully local agentic RAG system running LLaMA 3.1 8B on-device through Ollama, so no patient data leaves the machine. Every answer shows its source. It also scores readmission risk and runs z-score anomaly detection on 7 days of vital signs.</p>
+        </div>
+        <div class="flow" aria-label="How a question moves through MediGuide">
+          <div class="step"><span>Patient question</span></div>
+          <div class="step"><span>Intent classifier</span><em>medication, follow-up, warning sign</em></div>
+          <div class="step"><span>Router</span><em>picks the relevant sources</em></div>
+          <div class="step"><span>Hybrid retrieval</span><em>BM25 + PubMedBERT over 49,423 chunks</em></div>
+          <div class="step"><span>LLaMA 3.1 8B, on-device</span></div>
+          <div class="step end"><span>Answer with its source</span></div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div><b>0.576</b><span>MRR on retrieval</span></div>
+        <div><b>0.55</b><span>Recall@5</span></div>
+        <div><b>49,423</b><span>indexed chunks</span></div>
+        <div><b>4</b><span>medical sources: openFDA, MedlinePlus, PubMed, PLABA</span></div>
+      </div>
+      <div class="chips"><span>Python</span><span>LLaMA 3.1</span><span>Ollama</span><span>RAG</span><span>BM25</span><span>PubMedBERT</span><span>Agentic Workflows</span><span>Anomaly Detection</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <div>
+          <p class="proj-kind">Research · Northeastern University · Sep 2025 – Present</p>
+          <h3>Cross-well pore pressure prediction</h3>
+          <p class="proj-sub">Explainable machine learning that predicts subsurface pore pressure on a well it has never seen.</p>
+        </div>
+        <a class="proj-link" href="#publications">Publications</a>
+      </div>
+      <div class="proj-body">
+        <div>
+          <h4>The problem</h4>
+          <p>Predict subsurface pore pressure across 21 wells and 267K+ samples, and test whether the model generalizes to a blind well kept fully out of training.</p>
+          <h4>What I built</h4>
+          <p>An end-to-end ML system with a Ridge stacking ensemble. I generated synthetic training data with VAE and diffusion models at 86% fidelity, and used SHAP and LIME to identify physics-informed features that act as spatial invariants across wells.</p>
+        </div>
+        <div class="stack" aria-label="Stacking ensemble structure">
+          <div class="stack-base">
+            <span>Random Forest</span><span>XGBoost</span><span>CNN</span><span>LSTM</span><span>Transformer</span>
+          </div>
+          <svg class="stack-lines" viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 0 C 50 40, 250 30, 250 70"/><path d="M150 0 C 150 40, 250 30, 250 70"/><path d="M250 0 L 250 70"/>
+            <path d="M350 0 C 350 40, 250 30, 250 70"/><path d="M450 0 C 450 40, 250 30, 250 70"/>
+          </svg>
+          <div class="stack-meta"><span>Ridge meta-learner</span></div>
+          <div class="stack-out"><span>Blind test well</span><b>R² = 0.938</b></div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div><b>0.938</b><span>R² on a blind test well</span></div>
+        <div><b>54%</b><span>RMSE reduction over the best single model</span></div>
+        <div><b>86%</b><span>synthetic data fidelity</span></div>
+        <div><b>21</b><span>wells, 267K+ samples</span></div>
+      </div>
+      <div class="chips"><span>Python</span><span>PyTorch</span><span>Ridge Stacking</span><span>XGBoost</span><span>Random Forest</span><span>CNN</span><span>LSTM</span><span>Transformer</span><span>VAE</span><span>Diffusion Models</span><span>SHAP</span><span>LIME</span></div>
+    </article>
   </section>
 
   <section class="panel" id="math" role="tabpanel" aria-labelledby="tab-math" tabindex="-1">
@@ -512,6 +604,7 @@
     window.scrollTo(0, 0);
     if (focus) document.getElementById(id).focus({ preventScroll: true });
     window.dispatchEvent(new Event("tabshown"));
+    const pj = document.getElementById("projects"); pj.classList.remove("go"); if (id === "projects") { void pj.offsetWidth; requestAnimationFrame(() => pj.classList.add("go")); }
     const tl = document.getElementById("tl");
     if (tl) { tl.classList.remove("drawn"); if (id === "experience") { void tl.offsetWidth; requestAnimationFrame(() => tl.classList.add("drawn")); } }
   }
