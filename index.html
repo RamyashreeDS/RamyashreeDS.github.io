@@ -129,6 +129,29 @@
   .contact .big { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 22px 0 40px; }
 
+
+  /* tabs */
+  .tabs { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; font: inherit; font-size: .93rem; color: var(--muted); text-decoration: none; padding: 12px 14px 11px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); }
+  .panel { display: none; padding: 64px 0 96px; }
+  .panel.active { display: block; }
+  .panel > h2 { margin-bottom: 28px; }
+  .exp { border-top: 1px solid var(--line); padding: 26px 0; display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
+  .exp:last-child { border-bottom: 1px solid var(--line); }
+  .exp .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: 4px; }
+  .exp h3 { margin-bottom: 4px; }
+  .exp .org { color: var(--muted); margin: 0 0 12px; }
+  .exp ul { margin: 0; padding-left: 1.1em; }
+  .exp li { margin-bottom: 8px; max-width: 66ch; }
+  .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .hl { border-top: 1px solid var(--line); padding-top: 14px; }
+  .hl .num { font-family: var(--serif); font-size: 2rem; color: var(--ochre); line-height: 1.1; }
+  .hl p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .exp { grid-template-columns: 1fr; gap: 4px; } .highlights, .projects { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .nav-in { flex-direction: column; align-items: flex-start; gap: 6px; }
     .hero, .about, .gdwrap { grid-template-columns: 1fr; }
@@ -142,19 +165,22 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
-    <a class="mark" href="#top">FNU Ramyashree<span>.</span></a>
-    <ul>
-      <li><a class="l" href="#work">Work</a></li>
-      <li><a class="l" href="#math">Math</a></li>
-      <li><a class="l" href="#journey">Journey</a></li>
-      <li><a class="l" href="#toolkit">Toolkit</a></li>
-      <li><a class="l" href="#contact">Contact</a></li>
-    </ul>
+    <a class="mark" href="#home">FNU Ramyashree<span>.</span></a>
+    <a href="mailto:ramyashreesde96@gmail.com" class="l" style="color:var(--muted);text-decoration:none;font-size:.9rem">ramyashreesde96@gmail.com</a>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <a class="tab" role="tab" id="tab-home" href="#home" aria-controls="home">Home</a>
+    <a class="tab" role="tab" id="tab-experience" href="#experience" aria-controls="experience">Professional Experience</a>
+    <a class="tab" role="tab" id="tab-projects" href="#projects" aria-controls="projects">Academic Projects</a>
+    <a class="tab" role="tab" id="tab-math" href="#math" aria-controls="math">Math I Decoded</a>
+    <a class="tab" role="tab" id="tab-publications" href="#publications" aria-controls="publications">Publications</a>
+    <a class="tab" role="tab" id="tab-skills" href="#skills" aria-controls="skills">Skill Sets</a>
+    <a class="tab" role="tab" id="tab-contact" href="#contact" aria-controls="contact">Contact</a>
   </div>
 </nav>
 
-<main id="main">
-  <div class="wrap">
+<main id="main" class="wrap">
+  <section class="panel" id="home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1" style="padding-top:0">
     <header class="hero" id="top">
       <div>
         <p class="label">data scientist &amp; ML engineer</p>
@@ -173,63 +199,80 @@
         <figcaption class="viz-cap"><span id="tlabel">t = 1000</span><span>noise <b>→</b> signal</span></figcaption>
       </figure>
     </header>
-
-    <section id="about" aria-labelledby="about-h">
-      <p class="label">about</p>
-      <h2 id="about-h">From production risk models to the math of modern AI.</h2>
-      <div class="about">
-        <div>
-          <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance, at Capgemini and Société Générale.</p>
-          <p>I am now completing an M.S. in Data Science at Northeastern University (GPA 3.83), where I work as a research assistant on explainable ML for subsurface pore pressure prediction. My recent work spans LLM and RAG systems, generative models, and explainable deep learning.</p>
-        </div>
-        <aside class="now" aria-labelledby="now-h">
-          <h3 id="now-h">Now</h3>
-          <ul>
-            <li>Finishing my M.S. in Data Science, graduating May 2027</li>
-            <li>Research assistant at Northeastern</li>
-            <li>First-author paper under review at ACM SIGSPATIAL 2026</li>
-            <li>Looking for full-time data science and ML roles starting June 2027</li>
-          </ul>
-        </aside>
+    <div class="about">
+      <div>
+        <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance, at Capgemini and Société Générale.</p>
+        <p>I am now completing an M.S. in Data Science at Northeastern University (GPA 3.83), where I work as a research assistant on explainable ML for subsurface pore pressure prediction. My recent work spans LLM and RAG systems, generative models, and explainable deep learning.</p>
       </div>
-    </section>
+      <aside class="now" aria-labelledby="now-h">
+        <h3 id="now-h">Now</h3>
+        <ul>
+          <li>Finishing my M.S. in Data Science, graduating May 2027</li>
+          <li>Research assistant at Northeastern</li>
+          <li>First-author paper under review at ACM SIGSPATIAL 2026</li>
+          <li>Looking for full-time data science and ML roles starting June 2027</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="highlights">
+      <div class="hl"><div class="num">R² 0.938</div><p>on a blind test well in my pore-pressure research</p></div>
+      <div class="hl"><div class="num">0.576</div><p>MRR for MediGuide’s retrieval, with Recall@5 of 0.55</p></div>
+      <div class="hl"><div class="num">2024</div><p>Innovation Award at Société Générale</p></div>
+    </div>
+  </section>
 
-    <section id="work" aria-labelledby="work-h">
-      <p class="label">selected work</p>
-      <h2 id="work-h">Things I have built.</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>MediGuide</h3>
-          <p class="meta">Agentic RAG, April 2026</p>
-          <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device, so no patient data leaves the machine.</p>
-          <p>Each question is classified by intent and routed to the right sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA.</p>
-          <p class="num">0.576</p><p class="num-l">MRR, with Recall@5 of 0.55</p>
-          <div class="chips"><span>LLaMA 3.1</span><span>Ollama</span><span>BM25</span><span>PubMedBERT</span></div>
-        </article>
-        <article class="card">
-          <h3>Cross-well pore pressure prediction</h3>
-          <p class="meta">Research, Northeastern University</p>
-          <p>A Ridge stacking ensemble of Random Forest, XGBoost, CNN, LSTM, and Transformer models across 21 wells and 267K+ samples.</p>
-          <p>Synthetic training data from VAE and diffusion models at 86% fidelity, and SHAP and LIME to find physics-informed features that generalize across wells.</p>
-          <p class="num">R² 0.938</p><p class="num-l">on a blind test well, a 54% RMSE reduction</p>
-          <div class="chips"><span>PyTorch</span><span>XGBoost</span><span>VAE</span><span>Diffusion</span><span>SHAP</span></div>
-        </article>
-        <article class="card">
-          <h3>Stress-testing pipeline</h3>
-          <p class="meta">Société Générale, 2022 to 2025</p>
-          <p>An ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact.</p>
-          <p>I automated the quarterly stress test with Databricks, Kedro, MLflow, and Azure, which significantly reduced execution time and made every run fully reproducible.</p>
-          <p class="num">2024</p><p class="num-l">Innovation Award for this work</p>
-          <div class="chips"><span>Databricks</span><span>Kedro</span><span>MLflow</span><span>Azure</span></div>
-        </article>
-      </div>
-    </section>
+  <section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="-1">
+    <p class="label">professional experience</p>
+    <h2>Where I have worked.</h2>
+    <div class="exp"><div class="when">Sep 2025 – Present</div><div>
+      <h3>Research Assistant</h3><p class="org">Northeastern University, San Jose, CA</p>
+      <ul>
+        <li>Built an end-to-end ML system predicting subsurface pore pressure across 21 wells and 267K+ samples. A Ridge stacking ensemble (Random Forest, XGBoost, CNN, LSTM, Transformer) reached R² = 0.938 on a blind test well, a 54% RMSE reduction over the best single model.</li>
+        <li>Generated synthetic training data with VAE and diffusion models at 86% fidelity, and applied SHAP and LIME to identify physics-informed features that act as spatial invariants for cross-well generalization.</li>
+      </ul></div></div>
+    <div class="exp"><div class="when">Dec 2022 – Aug 2025</div><div>
+      <h3>Data Scientist</h3><p class="org">Société Générale, Bengaluru, India · Employee of the Year 2023, Innovation Award 2024</p>
+      <ul>
+        <li>Developed a large-scale ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact.</li>
+        <li>Automated the quarterly stress-test pipeline with Databricks, Kedro, MLflow, and Azure, significantly reducing execution time and making every run fully reproducible. This was the basis for the 2024 Innovation Award.</li>
+        <li>Built PrevIA, an ML challenger model for the ALD SA Pricing team validating residual values across 6 European markets, directly informing pricing decisions and enabling portfolio risk assessment at scale.</li>
+        <li>Designed Power BI dashboards that drive quarterly risk assessment for the Asset Risk Committee.</li>
+      </ul></div></div>
+    <div class="exp"><div class="when">Aug 2021 – Dec 2022</div><div>
+      <h3>Data Scientist</h3><p class="org">Capgemini, Bengaluru, India</p>
+      <ul>
+        <li>Built a Random Forest and Logistic Regression classifier for SOX user identification with 93% accuracy, strengthening compliance reporting.</li>
+        <li>Automated data extraction from Oracle, MySQL, and PostgreSQL, cutting manual data preparation time by about 60%.</li>
+      </ul></div></div>
+  </section>
 
-    <section id="math" aria-labelledby="math-h">
-      <p class="label">math, made interactive</p>
-      <h2 id="math-h">The equations behind the models.</h2>
+  <section class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="-1">
+    <p class="label">academic projects</p>
+    <h2>Things I have built.</h2>
+    <div class="projects">
+      <article class="card">
+        <h3>MediGuide</h3>
+        <p class="meta">Agentic RAG, April 2026</p>
+        <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device through Ollama, so no patient data leaves the machine.</p>
+        <p>Each question is classified by intent and routed to the relevant knowledge sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA, and every answer shows its source. It also includes readmission risk scoring and z-score anomaly detection on 7 days of vitals.</p>
+        <p class="num">0.576</p><p class="num-l">MRR, with Recall@5 of 0.55</p>
+        <div class="chips"><span>LLaMA 3.1</span><span>Ollama</span><span>BM25</span><span>PubMedBERT</span><span>RAG</span></div>
+      </article>
+      <article class="card">
+        <h3>Cross-well pore pressure prediction</h3>
+        <p class="meta">Research, Northeastern University</p>
+        <p>An end-to-end ML system across 21 wells and 267K+ samples. A Ridge stacking ensemble combines Random Forest, XGBoost, CNN, LSTM, and Transformer models.</p>
+        <p>Synthetic training data from VAE and diffusion models at 86% fidelity, and SHAP and LIME to identify physics-informed features that generalize across wells.</p>
+        <p class="num">R² 0.938</p><p class="num-l">on a blind test well, a 54% RMSE reduction</p>
+        <div class="chips"><span>PyTorch</span><span>XGBoost</span><span>VAE</span><span>Diffusion</span><span>SHAP</span><span>LIME</span></div>
+      </article>
+    </div>
+  </section>
 
-      <div class="demo">
+  <section class="panel" id="math" role="tabpanel" aria-labelledby="tab-math" tabindex="-1">
+    <p class="label">math I decoded</p>
+    <h2>The equations behind the models.</h2>
+    <div class="demo">
         <h3>Why attention divides by \(\sqrt{d_k}\)</h3>
         <div class="eqb">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V,\qquad \operatorname{Var}(q\cdot k)=\sum_{i=1}^{d_k}\operatorname{Var}(q_i k_i)=d_k$$</div>
         <p>If query and key entries are independent with mean 0 and variance 1, their dot product has variance \(d_k\). As \(d_k\) grows, raw scores spread out, softmax puts almost all weight on one token, and its gradients vanish. Dividing by \(\sqrt{d_k}\) brings the variance back to 1. Try it with random queries and keys for five tokens.</p>
@@ -278,25 +321,21 @@
         <div class="note"><h3>Fit and anomalies</h3><p class="where">R² in my research, z-scores in MediGuide</p>
           <div class="eqb">$$R^2=1-\frac{\sum_i (y_i-\hat y_i)^2}{\sum_i (y_i-\bar y)^2},\qquad z=\frac{x-\mu}{\sigma}$$</div></div>
       </div>
-    </section>
+  </section>
 
-    <section id="journey" aria-labelledby="journey-h">
-      <p class="label">journey</p>
-      <h2 id="journey-h">Where I have worked.</h2>
-      <ol class="journey" reversed>
-        <li class="cur"><span class="when">Sep 2025 – Present</span><h3>Research Assistant <span class="org">· Northeastern University, San Jose</span></h3>
-          <p>Explainable ML for cross-well pore pressure prediction. First-author paper under review at ACM SIGSPATIAL 2026, presented at GSA Connects 2026.</p></li>
-        <li><span class="when">Dec 2022 – Aug 2025</span><h3>Data Scientist <span class="org">· Société Générale, Bengaluru</span></h3>
-          <p>Stress-testing models, the PrevIA challenger model for the Pricing team across 6 European markets, and Power BI dashboards for the Asset Risk Committee. Employee of the Year 2023 and Innovation Award 2024.</p></li>
-        <li><span class="when">Aug 2021 – Dec 2022</span><h3>Data Scientist <span class="org">· Capgemini, Bengaluru</span></h3>
-          <p>A classifier for SOX user identification with 93% accuracy, and automated data extraction from Oracle, MySQL, and PostgreSQL that cut manual data preparation time by about 60%.</p></li>
-      </ol>
-    </section>
+  <section class="panel" id="publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="-1">
+    <p class="label">publications</p>
+    <h2>Research.</h2>
+    <ul class="pubs">
+      <li>Ramyashree et al. “Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026.</li>
+      <li>Ramyashree et al. “Cross-well Generalization of ML Models for Subsurface Pore Pressure Prediction: A Comparative Spatial Analysis with Explainability.” Submitted to ACM SIGSPATIAL 2026 (under review).</li>
+    </ul>
+  </section>
 
-    <section id="toolkit" aria-labelledby="toolkit-h">
-      <p class="label">toolkit</p>
-      <h2 id="toolkit-h">What I build with.</h2>
-      <div class="tools">
+  <section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="-1">
+    <p class="label">skill sets</p>
+    <h2>What I build with.</h2>
+    <div class="tools">
         <div class="tool"><h3>Languages and data</h3><p>Python, SQL (PostgreSQL, MySQL, Oracle), NoSQL, PySpark, R</p></div>
         <div class="tool"><h3>Machine learning</h3><p>Regression, classification, clustering, time series forecasting, XGBoost, Random Forest, feature engineering, A/B testing</p></div>
         <div class="tool"><h3>Deep learning and GenAI</h3><p>PyTorch, Hugging Face, CNN, LSTM, Transformers, VAE, diffusion models, RAG, LangChain, FAISS, embeddings, SHAP and LIME</p></div>
@@ -304,27 +343,53 @@
         <div class="tool"><h3>Visualization</h3><p>Power BI, Tableau, Streamlit, Dash, Plotly</p></div>
         <div class="tool"><h3>Education</h3><p>M.S. Data Science, Northeastern University (GPA 3.83). B.E. Electronics &amp; Electrical Engineering, VTU.</p></div>
       </div>
-    </section>
+  </section>
 
-    <section id="publications" aria-labelledby="pub-h">
-      <p class="label">publications</p>
-      <h2 id="pub-h">Research.</h2>
-      <ul class="pubs">
-        <li>Ramyashree et al. “Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026.</li>
-        <li>Ramyashree et al. “Cross-well Generalization of ML Models for Subsurface Pore Pressure Prediction: A Comparative Spatial Analysis with Explainability.” Submitted to ACM SIGSPATIAL 2026 (under review).</li>
-      </ul>
-    </section>
-
-    <section id="contact" class="contact" aria-labelledby="contact-h">
-      <p class="label">contact</p>
-      <h2 id="contact-h">Let’s talk.</h2>
-      <p class="big"><a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a></p>
-      <p>Based in San Jose, California, and open to relocating anywhere in the United States. Available for full-time roles from June 2027.</p>
-    </section>
-  </div>
+  <section class="panel contact" id="contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="-1">
+    <p class="label">contact</p>
+    <h2>Let’s talk.</h2>
+    <p class="big"><a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a></p>
+    <p>(408) 581-3700</p>
+    <div class="hero-links">
+      <a href="resume.pdf">Resume (PDF)</a>
+      <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
+      <a href="https://github.com/RamyashreeDS">GitHub</a>
+    </div>
+    <p style="margin-top:22px">Based in San Jose, California, and open to relocating anywhere in the United States. Available for full-time roles from June 2027.</p>
+  </section>
 </main>
 <footer><div class="wrap">© FNU Ramyashree</div></footer>
 
+<script>
+(function () {
+  const ids = ["home", "experience", "projects", "math", "publications", "skills", "contact"];
+  const tabs = ids.map(id => document.getElementById("tab-" + id));
+  function show(id, focus) {
+    if (!ids.includes(id)) id = "home";
+    ids.forEach((p, i) => {
+      const on = p === id;
+      document.getElementById(p).classList.toggle("active", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+    });
+    window.scrollTo(0, 0);
+    if (focus) document.getElementById(id).focus({ preventScroll: true });
+    window.dispatchEvent(new Event("tabshown"));
+  }
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
+  document.querySelector(".tabs").addEventListener("keydown", e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = null;
+    if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+    if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === "Home") n = 0;
+    if (e.key === "End") n = tabs.length - 1;
+    if (n !== null) { e.preventDefault(); tabs[n].focus(); }
+  });
+  show(location.hash.slice(1), false);
+})();
+</script>
 <script>
 (function () {
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
