@@ -50,6 +50,8 @@
   /* hero */
   .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; min-height: calc(100vh - 62px); padding: 48px 0 32px; }
   .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .hl-w { color: var(--ink); font-weight: 600; }
+  .hl-t { color: var(--teal); font-weight: 600; }
   .hero .role { font-size: 1.25rem; color: var(--muted); margin: 18px 0 26px; }
   .hero > *, .about > *, .gdwrap > *, .grid > *, .notes > *, .heatpair > * { min-width: 0; }
   .hero .eq { color: var(--ink); font-size: 1.1rem; overflow-x: auto; }
@@ -140,6 +142,54 @@
   .panel.active { display: block; }
   .panel:focus { outline: none; }
   .panel > h2 { margin-bottom: 28px; }
+  .skfilter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .skf-lab { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-right: 6px; }
+  .skf { border-radius: 999px; padding: 6px 14px; color: var(--muted); border-color: var(--line); }
+  .skf[aria-pressed="true"] { color: var(--bg); background: var(--teal); border-color: var(--teal); }
+  .skhint { color: var(--muted); font-size: .92rem; margin: 0 0 26px; min-height: 1.5em; }
+  .skgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; }
+  .skcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--teal), var(--ochre)); }
+  .skhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .skhead h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
+  .skcount { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+  .skchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sk { font-size: .86rem; color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; transition: opacity .25s, background .25s, color .25s, border-color .25s; }
+  .skgrid.filtering .sk { opacity: .28; }
+  .skgrid.filtering .sk.on { opacity: 1; color: var(--bg); background: var(--teal); border-color: var(--teal); font-weight: 600; }
+  .edu { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .edu h3 { margin-bottom: 8px; }
+  .edu p { margin: 0 0 6px; color: var(--muted); }
+  @media (max-width: 900px) { .skgrid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .sk { transition: none; } }
+  .nb { margin-bottom: 40px; }
+  .nb-head p { max-width: 66ch; color: var(--ink); }
+  .nb-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 8px; }
+  .nb-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .nb-pages a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; transform: rotate(-.6deg); transition: transform .25s; }
+  .nb-pages a:nth-child(2) { transform: rotate(.5deg); }
+  .nb-pages a:hover, .nb-pages a:focus-visible { transform: rotate(0) scale(1.02); }
+  .nb-pages img { width: 100%; height: 300px; object-fit: cover; object-position: top; display: block; }
+  .nb-cap { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 10px 0 24px; }
+  .nbdemo h4 { font-size: 1.15rem; margin: 0 0 8px; }
+  .gsplit[aria-pressed="true"], .rsplit[aria-pressed="true"] { color: var(--bg); background: var(--teal); }
+  .splitview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .side { background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .side .who { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+  .side .val { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
+  .side .det { font-size: .88rem; color: var(--muted); }
+  .verdict { grid-column: 1 / -1; font-size: .98rem; }
+  .verdict b { color: var(--ochre); font-weight: 600; }
+  .bars { display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; align-items: center; font-size: .84rem; color: var(--muted); }
+  .bar .track { display: block; height: 10px; background: var(--raise); border-radius: 5px; overflow: hidden; }
+  .bar .fill { display: block; height: 100%; background: var(--muted); border-radius: 5px; transition: width .4s; }
+  .bar.best .fill { background: var(--ochre); }
+  .bar.sel { color: var(--ink); }
+  .bar.sel .fill { background: var(--teal); }
+  .bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .nb-pages { grid-template-columns: 1fr; } .nb-pages img { height: 360px; } .splitview { grid-template-columns: 1fr; } .bar { grid-template-columns: 96px 1fr 56px; } }
+  @media (prefers-reduced-motion: reduce) { .nb-pages a, .bar .fill { transition: none; } }
   .tl { position: relative; }
   .tl::before { content: ""; position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
   .tl-line { position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to top, var(--ochre), var(--teal)); transform: scaleY(0); transform-origin: bottom; }
@@ -214,7 +264,7 @@
       <div>
         <p class="label">data scientist &amp; ML engineer</p>
         <h1>FNU Ramyashree</h1>
-        <p class="role">I don’t stop until I understand why something works the way it does. I know the math behind the machine learning models I use, and I can build them from the ground up, including a transformer from scratch.</p>
+        <p class="role">I don’t stop until I understand <span class="hl-w">why something works</span> the way it does. I know <span class="hl-w">the math behind the machine learning models</span> I use, and I can build them from the ground up, including <span class="hl-t">a transformer from scratch</span>.</p>
         <div class="eq">\(q(x_t\mid x_0)=\mathcal{N}\!\big(\sqrt{\bar\alpha_t}\,x_0,\;(1-\bar\alpha_t)I\big)\)</div>
         <div class="hero-links">
           <a href="resume.pdf">Resume (PDF)</a>
@@ -230,8 +280,8 @@
     </header>
     <div class="about">
       <div>
-        <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance, at Capgemini and Société Générale.</p>
-        <p>I am now completing an M.S. in Data Science at Northeastern University (GPA 3.83), where I work as a research assistant on explainable ML for subsurface pore pressure prediction. My recent work spans LLM and RAG systems, generative models, and explainable deep learning.</p>
+        <p>I have <span class="hl-w">4+ years of experience</span> building and deploying <span class="hl-w">production ML systems</span> in financial services and enterprise compliance, at Capgemini and Société Générale.</p>
+        <p>I am now completing an <span class="hl-w">M.S. in Data Science at Northeastern University</span> (GPA 3.83), where I work as a research assistant on explainable ML for subsurface pore pressure prediction. My recent work spans <span class="hl-t">LLM and RAG systems</span>, <span class="hl-t">generative models</span>, and <span class="hl-t">explainable deep learning</span>.</p>
       </div>
       <aside class="now" aria-labelledby="now-h">
         <h3 id="now-h">Now</h3>
@@ -300,6 +350,50 @@
   <section class="panel" id="math" role="tabpanel" aria-labelledby="tab-math" tabindex="-1">
     <p class="label">math I decoded</p>
     <h2>The equations behind the models.</h2>
+    
+    <div class="nb">
+      <div class="nb-head">
+        <h3>From my notebook: decision trees, worked out by hand</h3>
+        <p>Before I use a model, I work through it on paper. These are my notes on how a decision tree picks its splits, using Gini impurity for classification and MSE for regression. Below the notes, the same examples run live.</p>
+      </div>
+      <div class="nb-pages">
+        <a href="notes/decision-trees-1.jpg" target="_blank" rel="noopener"><img src="notes/decision-trees-1.jpg" alt="Handwritten notes: why tree-based algorithms, single trees versus bagging and boosting ensembles, and the structure of a decision tree" loading="lazy"></a>
+        <a href="notes/decision-trees-2.jpg" target="_blank" rel="noopener"><img src="notes/decision-trees-2.jpg" alt="Handwritten notes: loan dataset, Gini index and entropy formulas, and weighted Gini of 0.44 for the employment feature" loading="lazy"></a>
+        <a href="notes/decision-trees-3.jpg" target="_blank" rel="noopener"><img src="notes/decision-trees-3.jpg" alt="Handwritten notes: weighted Gini for each age threshold, with the best split at age 42.5 and Gini 0.25" loading="lazy"></a>
+      </div>
+      <p class="nb-cap">Click a page to open it full size.</p>
+
+      <div class="demo nbdemo">
+        <h4>Choosing the root split with Gini impurity</h4>
+        <div class="eqb">$$\operatorname{Gini}=1-\sum_{k}p_k^2,\qquad \operatorname{Entropy}=-\sum_k p_k\log_2 p_k,\qquad \operatorname{Gini}_{\text{split}}=\frac{n_L}{n}\operatorname{Gini}_L+\frac{n_R}{n}\operatorname{Gini}_R$$</div>
+        <p>The loan dataset from my notes: six applicants, with age, employment type, and whether the loan was approved. Pick a split to see the impurity of each side.</p>
+        <div class="controls" role="group" aria-label="Candidate splits">
+          <button type="button" class="gsplit" data-s="emp">Employment</button>
+          <button type="button" class="gsplit" data-s="26.5">Age &lt; 26.5</button>
+          <button type="button" class="gsplit" data-s="31.5">Age &lt; 31.5</button>
+          <button type="button" class="gsplit" data-s="37.5">Age &lt; 37.5</button>
+          <button type="button" class="gsplit" data-s="42.5">Age &lt; 42.5</button>
+          <button type="button" class="gsplit" data-s="47.5">Age &lt; 47.5</button>
+        </div>
+        <div class="splitview" id="gview" aria-live="polite"></div>
+        <div class="bars" id="gbars"></div>
+      </div>
+
+      <div class="demo nbdemo">
+        <h4>Regression trees: splitting to reduce MSE</h4>
+        <div class="eqb">$$\operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\bar y\right)^2,\qquad \operatorname{MSE}_{\text{split}}=\frac{n_L}{n}\operatorname{MSE}_L+\frac{n_R}{n}\operatorname{MSE}_R$$</div>
+        <p>The house-price example from my notes: five houses, size and price. Before any split, the tree predicts the average price of 158, with an MSE of 2,096. Each leaf then predicts the average price of its houses.</p>
+        <div class="controls" role="group" aria-label="Candidate thresholds">
+          <button type="button" class="rsplit" data-t="850">Size &lt; 850</button>
+          <button type="button" class="rsplit" data-t="1000">Size &lt; 1000</button>
+          <button type="button" class="rsplit" data-t="1200">Size &lt; 1200</button>
+          <button type="button" class="rsplit" data-t="1400">Size &lt; 1400</button>
+        </div>
+        <div class="splitview" id="rview" aria-live="polite"></div>
+        <div class="bars" id="rbars"></div>
+      </div>
+    </div>
+
     <div class="demo">
         <h3>Why attention divides by \(\sqrt{d_k}\)</h3>
         <div class="eqb">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V,\qquad \operatorname{Var}(q\cdot k)=\sum_{i=1}^{d_k}\operatorname{Var}(q_i k_i)=d_k$$</div>
@@ -363,21 +457,31 @@
   <section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="-1">
     <p class="label">skill sets</p>
     <h2>What I build with.</h2>
-    <div class="tools">
-        <div class="tool"><h3>Languages and data</h3><p>Python, SQL (PostgreSQL, MySQL, Oracle), NoSQL, PySpark, R</p></div>
-        <div class="tool"><h3>Machine learning</h3><p>Regression, classification, clustering, time series forecasting, XGBoost, Random Forest, feature engineering, A/B testing</p></div>
-        <div class="tool"><h3>Deep learning and GenAI</h3><p>PyTorch, Hugging Face, CNN, LSTM, Transformers, VAE, diffusion models, RAG, LangChain, FAISS, embeddings, SHAP and LIME</p></div>
-        <div class="tool"><h3>MLOps and cloud</h3><p>Databricks, MLflow, Kedro, Azure, AWS (S3, Lambda), Docker, FastAPI, GitHub Actions, CI/CD</p></div>
-        <div class="tool"><h3>Visualization</h3><p>Power BI, Tableau, Streamlit, Dash, Plotly</p></div>
-        <div class="tool"><h3>Education</h3><p>M.S. Data Science, Northeastern University (GPA 3.83). B.E. Electronics &amp; Electrical Engineering, VTU.</p></div>
-      </div>
+    <div class="skfilter" role="group" aria-label="Show skills used in">
+      <span class="skf-lab">Show where I used them</span>
+      <button type="button" class="skf" data-f="all" aria-pressed="true">All skills</button>
+      <button type="button" class="skf" data-f="socgen" aria-pressed="false">Société Générale</button>
+      <button type="button" class="skf" data-f="capgemini" aria-pressed="false">Capgemini</button>
+      <button type="button" class="skf" data-f="research" aria-pressed="false">Research</button>
+      <button type="button" class="skf" data-f="mediguide" aria-pressed="false">MediGuide</button>
+    </div>
+    <p class="skhint" id="skhint" aria-live="polite">Pick a role or project to see the skills I used there.</p>
+    <div class="skgrid">
+<div class="skcard"><div class="skhead"><h3>Languages &amp; data</h3><span class="skcount">8</span></div><div class="skchips"><span class="sk" data-used="research mediguide">Python</span><span class="sk" data-used="capgemini">SQL</span><span class="sk" data-used="capgemini">PostgreSQL</span><span class="sk" data-used="capgemini">MySQL</span><span class="sk" data-used="capgemini">Oracle</span><span class="sk" data-used="">PySpark</span><span class="sk" data-used="">R</span><span class="sk" data-used="">NoSQL</span></div></div>
+<div class="skcard"><div class="skhead"><h3>Machine learning &amp; statistics</h3><span class="skcount">16</span></div><div class="skchips"><span class="sk" data-used="socgen research">Machine Learning</span><span class="sk" data-used="research capgemini">Random Forest</span><span class="sk" data-used="research">XGBoost</span><span class="sk" data-used="capgemini">Logistic Regression</span><span class="sk" data-used="research">Ridge Stacking</span><span class="sk" data-used="">Regression</span><span class="sk" data-used="capgemini">Classification</span><span class="sk" data-used="">Clustering</span><span class="sk" data-used="">Time Series Forecasting</span><span class="sk" data-used="mediguide">Anomaly Detection</span><span class="sk" data-used="socgen">Risk Modeling</span><span class="sk" data-used="socgen">Stress Testing</span><span class="sk" data-used="">Feature Engineering</span><span class="sk" data-used="">A/B Testing</span><span class="sk" data-used="">Hypothesis Testing</span><span class="sk" data-used="">Statistical Inference</span></div></div>
+<div class="skcard"><div class="skhead"><h3>Deep learning</h3><span class="skcount">11</span></div><div class="skchips"><span class="sk" data-used="socgen research">Deep Learning</span><span class="sk" data-used="research">PyTorch</span><span class="sk" data-used="research">CNN</span><span class="sk" data-used="research">LSTM</span><span class="sk" data-used="research">Transformers</span><span class="sk" data-used="research">VAE</span><span class="sk" data-used="research">Diffusion Models</span><span class="sk" data-used="research">SHAP</span><span class="sk" data-used="research">LIME</span><span class="sk" data-used="">Hugging Face Transformers</span><span class="sk" data-used="">RLHF (coursework)</span></div></div>
+<div class="skcard"><div class="skhead"><h3>LLMs &amp; retrieval</h3><span class="skcount">13</span></div><div class="skchips"><span class="sk" data-used="mediguide">RAG</span><span class="sk" data-used="mediguide">Agentic Workflows</span><span class="sk" data-used="mediguide">LLaMA 3.1</span><span class="sk" data-used="mediguide">Ollama</span><span class="sk" data-used="mediguide">BM25</span><span class="sk" data-used="mediguide">PubMedBERT</span><span class="sk" data-used="mediguide">Embeddings</span><span class="sk" data-used="">LangChain</span><span class="sk" data-used="">FAISS</span><span class="sk" data-used="">Vector Databases</span><span class="sk" data-used="">Prompt Engineering</span><span class="sk" data-used="">Fine-tuning</span><span class="sk" data-used="">OpenAI API</span></div></div>
+<div class="skcard"><div class="skhead"><h3>MLOps &amp; cloud</h3><span class="skcount">11</span></div><div class="skchips"><span class="sk" data-used="socgen">Databricks</span><span class="sk" data-used="socgen">Kedro</span><span class="sk" data-used="socgen">MLflow</span><span class="sk" data-used="socgen">Azure</span><span class="sk" data-used="">AWS (S3, Lambda)</span><span class="sk" data-used="">Docker</span><span class="sk" data-used="">FastAPI</span><span class="sk" data-used="">Django</span><span class="sk" data-used="">GitHub Actions</span><span class="sk" data-used="">CI/CD</span><span class="sk" data-used="">Git</span></div></div>
+<div class="skcard"><div class="skhead"><h3>Visualization</h3><span class="skcount">5</span></div><div class="skchips"><span class="sk" data-used="socgen">Power BI</span><span class="sk" data-used="">Tableau</span><span class="sk" data-used="">Streamlit</span><span class="sk" data-used="">Dash</span><span class="sk" data-used="">Plotly</span></div></div>
+    </div>
+    <div class="edu"><h3>Education</h3><p>M.S. in Data Science, Northeastern University, expected May 2027 (GPA 3.83)</p><p>B.E. in Electronics &amp; Electrical Engineering, Vidhya Vikas Institute of Technology (VTU), India</p></div>
   </section>
 
   <section class="panel contact" id="contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="-1">
     <p class="label">contact</p>
     <h2>Let’s talk.</h2>
     <p class="big"><a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a></p>
-    <p>(408) 581-3700</p>
+    <p><a href="tel:+14085813700">+1 (408) 581-3700</a></p>
     <div class="hero-links">
       <a href="resume.pdf">Resume (PDF)</a>
       <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
@@ -531,6 +635,71 @@
     renderAttn(); runGD();
     if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
   });
+})();
+</script>
+<script>
+(function () {
+  const grid = document.querySelector(".skgrid"), hint = document.getElementById("skhint");
+  const names = { socgen: "at Société Générale", capgemini: "at Capgemini", research: "in my research", mediguide: "in MediGuide" };
+  document.querySelectorAll(".skf").forEach(btn => btn.addEventListener("click", () => {
+    const f = btn.dataset.f;
+    document.querySelectorAll(".skf").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    let n = 0;
+    document.querySelectorAll(".sk").forEach(c => { const on = f !== "all" && c.dataset.used.split(" ").includes(f); c.classList.toggle("on", on); if (on) n++; });
+    grid.classList.toggle("filtering", f !== "all");
+    hint.textContent = f === "all" ? "Pick a role or project to see the skills I used there." : n + " skills I used " + names[f] + ".";
+  }));
+})();
+</script>
+<script>
+(function () {
+  // Loan dataset from the notes
+  const loan = [[25,"self",0],[45,"sal",1],[35,"sal",0],[28,"self",1],[50,"sal",1],[40,"self",0]];
+  const gini = g => { const n = g.length; if (!n) return 0; const y = g.filter(r => r[2]).length / n; return 1 - y * y - (1 - y) * (1 - y); };
+  const cnt = g => g.filter(r => r[2]).length + " yes, " + g.filter(r => !r[2]).length + " no";
+  const gsplits = ["emp","26.5","31.5","37.5","42.5","47.5"];
+  function gsplit(key) {
+    const L = key === "emp" ? loan.filter(r => r[1] === "sal") : loan.filter(r => r[0] < +key);
+    const R = key === "emp" ? loan.filter(r => r[1] === "self") : loan.filter(r => r[0] >= +key);
+    const w = L.length / 6 * gini(L) + R.length / 6 * gini(R);
+    return { L, R, w, ln: key === "emp" ? "Salaried" : "Age < " + key, rn: key === "emp" ? "Self-employed" : "Age ≥ " + key };
+  }
+  const gres = Object.fromEntries(gsplits.map(k => [k, gsplit(k)]));
+  const gbest = gsplits.reduce((a, b) => gres[b].w < gres[a].w ? b : a);
+  function gshow(key) {
+    document.querySelectorAll(".gsplit").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === key ? "true" : "false"));
+    const r = gres[key];
+    document.getElementById("gview").innerHTML =
+      side(r.ln, gini(r.L).toFixed(3), cnt(r.L)) + side(r.rn, gini(r.R).toFixed(3), cnt(r.R)) +
+      "<p class='verdict'>Weighted Gini = " + r.L.length + "/6 × " + gini(r.L).toFixed(3) + " + " + r.R.length + "/6 × " + gini(r.R).toFixed(3) + " = <b>" + r.w.toFixed(3) + "</b>" +
+      (key === gbest ? ". This is the lowest impurity, so it becomes the root split." : ". The lowest is " + gres[gbest].w.toFixed(2) + " at age &lt; " + gbest + ".") + "</p>";
+    bars("gbars", gsplits.map(k => [k === "emp" ? "Employment" : "Age < " + k, gres[k].w, k === key, k === gbest]), 0.5, 3);
+  }
+  // House prices from the notes
+  const house = [[800,100],[900,120],[1100,150],[1300,200],[1500,220]];
+  const mse = g => { const m = g.reduce((a, r) => a + r[1], 0) / g.length; return g.reduce((a, r) => a + (r[1] - m) ** 2, 0) / g.length; };
+  const mean = g => g.reduce((a, r) => a + r[1], 0) / g.length;
+  const rts = [850, 1000, 1200, 1400];
+  const rres = Object.fromEntries(rts.map(t => { const L = house.filter(r => r[0] < t), R = house.filter(r => r[0] >= t); return [t, { L, R, w: L.length / 5 * mse(L) + R.length / 5 * mse(R) }]; }));
+  const rbest = rts.reduce((a, b) => rres[b].w < rres[a].w ? b : a);
+  function rshow(t) {
+    document.querySelectorAll(".rsplit").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === t ? "true" : "false"));
+    const r = rres[t];
+    document.getElementById("rview").innerHTML =
+      side("Size < " + t + ", predict " + mean(r.L).toFixed(1), mse(r.L).toFixed(1), r.L.length + " houses, MSE") +
+      side("Size ≥ " + t + ", predict " + mean(r.R).toFixed(1), mse(r.R).toFixed(1), r.R.length + " houses, MSE") +
+      "<p class='verdict'>Weighted MSE = <b>" + r.w.toFixed(1) + "</b>, down from 2,096 at the root" +
+      (t === rbest ? ". This is the lowest of the four, so it is the best first split." : ". The lowest is " + rres[rbest].w.toFixed(1) + " at size &lt; " + rbest + ".") + "</p>";
+    bars("rbars", rts.map(k => ["Size < " + k, rres[k].w, k === t, k === rbest]), 2096, 1);
+  }
+  function side(who, val, det) { return "<div class='side'><div class='who'>" + who + "</div><div class='val'>" + val + "</div><div class='det'>" + det + "</div></div>"; }
+  function bars(id, rows, max, dp) {
+    document.getElementById(id).innerHTML = rows.map(([lab, v, sel, best]) =>
+      "<div class='bar" + (sel ? " sel" : "") + (best ? " best" : "") + "'><span>" + lab + "</span><span class='track'><span class='fill' style='width:" + (v / max * 100).toFixed(1) + "%'></span></span><span class='v'>" + v.toFixed(dp) + "</span></div>").join("");
+  }
+  document.querySelectorAll(".gsplit").forEach(b => b.addEventListener("click", () => gshow(b.dataset.s)));
+  document.querySelectorAll(".rsplit").forEach(b => b.addEventListener("click", () => rshow(+b.dataset.t)));
+  gshow("emp"); rshow(1000);
 })();
 </script>
 </body>
