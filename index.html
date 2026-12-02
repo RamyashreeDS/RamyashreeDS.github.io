@@ -59,6 +59,7 @@
   .viz { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
   .viz canvas { width: 100%; aspect-ratio: 5 / 6; display: block; }
   .viz-cap { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-top: 10px; }
+  .viz-note { margin: 14px 2px 0; font-size: .9rem; color: var(--muted); line-height: 1.55; }
   .viz-cap b { color: var(--ochre); font-weight: 400; }
 
   /* about + now */
@@ -233,6 +234,27 @@
   .bar .v { text-align: right; font-variant-numeric: tabular-nums; }
   @media (max-width: 900px) { .nb-pages { grid-template-columns: 1fr; } .nb-pages img { height: 360px; } .splitview { grid-template-columns: 1fr; } .bar { grid-template-columns: 96px 1fr 56px; } }
   @media (prefers-reduced-motion: reduce) { .nb-pages a, .bar .fill { transition: none; } }
+  .glance { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; position: relative; overflow: hidden; }
+  .glance::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(to right, var(--teal), var(--ochre)); }
+  .glance-lab { font-family: var(--mono); font-size: .76rem; color: var(--teal); margin: 0 0 14px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; margin-bottom: 22px; }
+  .kpi b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; color: var(--ochre); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: .85rem; color: var(--muted); }
+  .where { border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 16px; }
+  .cos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cos li { font-size: .9rem; font-weight: 600; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; }
+  .facts { margin: 0 0 20px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+  .facts div { display: grid; grid-template-columns: 140px 1fr; gap: 10px; font-size: .92rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-p, .btn-s { text-decoration: none; font-weight: 600; font-size: .95rem; border-radius: 8px; padding: 10px 18px; border: 1px solid var(--teal); }
+  .btn-p { background: var(--teal); color: var(--bg); }
+  .btn-p:hover { background: var(--ochre); border-color: var(--ochre); color: var(--bg); }
+  .btn-s { color: var(--teal); }
+  .diffwrap { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 28px; align-items: start; }
+  .diffwrap > * { min-width: 0; }
+  @media (max-width: 900px) { .diffwrap { grid-template-columns: 1fr; } .facts div { grid-template-columns: 1fr; gap: 0; } }
   .tl { position: relative; }
   .tl::before { content: ""; position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
   .tl-line { position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to top, var(--ochre), var(--teal)); transform: scaleY(0); transform-origin: bottom; }
@@ -308,18 +330,33 @@
         <p class="label">data scientist &amp; ML engineer</p>
         <h1>FNU Ramyashree</h1>
         <p class="role">I don’t stop until I understand <span class="hl-w">why something works</span> the way it does. I know <span class="hl-w">the math behind the machine learning models</span> I use, and I can build them from the ground up, including <span class="hl-t">a transformer from scratch</span>.</p>
-        <div class="eq">\(q(x_t\mid x_0)=\mathcal{N}\!\big(\sqrt{\bar\alpha_t}\,x_0,\;(1-\bar\alpha_t)I\big)\)</div>
-        <div class="hero-links">
+                <div class="hero-links">
           <a href="resume.pdf">Resume (PDF)</a>
           <a href="https://github.com/RamyashreeDS">GitHub</a>
           <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
           <a href="mailto:ramyashreesde96@gmail.com">Email</a>
         </div>
       </div>
-      <figure class="viz" style="margin:0">
-        <canvas id="hero" width="500" height="600" role="img" aria-label="Animation of a noisy signal being denoised into a well-log curve, showing a diffusion model's reverse process"></canvas>
-        <figcaption class="viz-cap"><span id="tlabel">t = 1000</span><span>noise <b>→</b> signal</span></figcaption>
-      </figure>
+      <aside class="glance" aria-labelledby="glance-h">
+        <p class="glance-lab" id="glance-h">At a glance</p>
+        <div class="kpis">
+          <div class="kpi"><b data-to="4" data-suffix="+">0</b><span>years building production ML in banking and consulting</span></div>
+          <div class="kpi"><b data-to="60" data-prefix="~" data-suffix="%">0</b><span>less manual data preparation through automation at Capgemini</span></div>
+          <div class="kpi"><b data-to="0.938" data-dec="3">0</b><span>R² on a blind test well in my research</span></div>
+          <div class="kpi"><b data-to="2">0</b><span>awards at Société Générale: Employee of the Year and Innovation Award</span></div>
+        </div>
+        <div class="where">
+          <p class="glance-lab">Experience at</p>
+          <ul class="cos"><li>Société Générale</li><li>Capgemini</li><li>Northeastern University</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Looking for</dt><dd>Data Scientist and ML Engineer roles</dd></div>
+          <div><dt>Available</dt><dd>Full-time from June 2027 (M.S. graduation May 2027)</dd></div>
+          <div><dt>Location</dt><dd>San Jose, CA, open to relocating anywhere in the US</dd></div>
+          <div><dt>Work authorization</dt><dd>F-1 STEM OPT</dd></div>
+        </dl>
+        <div class="cta"><a class="btn-p" href="resume.pdf">Download resume</a><a class="btn-s" href="mailto:ramyashreesde96@gmail.com">Email me</a></div>
+      </aside>
     </header>
     <div class="about">
       <div>
@@ -447,6 +484,19 @@
     <p class="label">math I decoded</p>
     <h2>The equations behind the models.</h2>
     
+    <div class="demo">
+      <h3>Diffusion, visualized</h3>
+      <div class="eqb">$$q(x_t\mid x_0)=\mathcal{N}\!\left(x_t;\,\sqrt{\bar\alpha_t}\,x_0,\,(1-\bar\alpha_t)I\right)$$</div>
+      <div class="diffwrap"><figure class="viz" style="margin:0">
+        <canvas id="hero" width="500" height="600" role="img" aria-label="Animation of a noisy signal being denoised into a well-log curve, showing a diffusion model's reverse process"></canvas>
+        <figcaption class="viz-cap"><span id="tlabel">t = 1000</span><span>noise <b>→</b> signal</span></figcaption>
+        
+      </figure><div>
+          <p>This is a diffusion model’s reverse process, removing noise step by step until a clean signal appears. I used diffusion models and a VAE to generate synthetic training data for my pore-pressure research, at <span class="hl-t">86% fidelity</span> to the real data.</p>
+          <p>At each step, \(x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon\). As \(\bar\alpha_t\) moves toward 1, the noise term shrinks and the original signal \(x_0\) returns.</p></div>
+      </div>
+    </div>
+
     <div class="nb">
       <div class="nb-head">
         <h3>From my notebook: decision trees, worked out by hand</h3>
@@ -811,6 +861,19 @@
   close.addEventListener("click", shut);
   lb.addEventListener("click", e => { if (e.target === lb) shut(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) shut(); });
+})();
+</script>
+<script>
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".kpi b").forEach(el => {
+    const to = +el.dataset.to, dec = +(el.dataset.dec || 0), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const fmt = v => pre + v.toFixed(dec) + suf;
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
 })();
 </script>
 </body>
