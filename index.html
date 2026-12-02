@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FNU Ramyashree — Data Scientist / ML Engineer</title>
+<meta name="description" content="FNU Ramyashree is a data scientist and ML engineer with 4+ years of experience in production ML, now completing an M.S. in Data Science at Northeastern University (May 2027).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #586474;
+    --line: #dde2e8;
+    --accent: #0e6a6a;
+    --ochre: #a86d12;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11171e;
+      --surface: #18202a;
+      --ink: #e6eaf0;
+      --muted: #9aa6b3;
+      --line: #2a3440;
+      --accent: #5bbdbd;
+      --ochre: #e2a64e;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--ochre); }
+  a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; border-radius: 2px; }
+
+  .page {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 720px);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+  .trace { position: sticky; top: 40px; height: calc(100vh - 80px); }
+  .trace svg { width: 100%; height: 100%; display: block; }
+  .trace .depth { fill: var(--muted); font-size: 10px; font-family: "Public Sans", sans-serif; }
+  .trace .axis { stroke: var(--line); stroke-width: 1; }
+  .trace .actual { fill: none; stroke: var(--muted); stroke-width: 1.4; opacity: .55; }
+  .trace .pred { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease-out .3s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trace .pred { animation: none; stroke-dashoffset: 0; } }
+
+  h1, h2, h3 { font-family: "Literata", Georgia, "Times New Roman", serif; font-weight: 650; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); letter-spacing: -0.01em; }
+  .role { font-family: "Literata", Georgia, serif; font-weight: 500; font-size: 1.35rem; color: var(--muted); margin: 12px 0 24px; }
+  .intro p { max-width: 62ch; margin: 0 0 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-weight: 500; }
+
+  section { margin-top: 72px; }
+  h2 { font-size: 1.6rem; margin-bottom: 22px; }
+  .work { border-top: 1px solid var(--line); padding: 26px 0; }
+  .work:last-child { border-bottom: 1px solid var(--line); }
+  .work h3 { font-size: 1.25rem; }
+  .work .meta { color: var(--muted); font-size: .92rem; margin: 4px 0 12px; }
+  .work p { margin: 0 0 10px; max-width: 64ch; }
+  .result { display: inline-block; font-weight: 600; color: var(--ochre); }
+  .work .tools { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .when { color: var(--muted); font-size: .92rem; padding-top: 2px; }
+  .timeline strong { font-weight: 600; }
+  .timeline span.org { color: var(--muted); }
+
+  .plain { margin: 0; padding-left: 1.1em; }
+  .plain li { margin-bottom: 10px; max-width: 66ch; }
+
+  footer { margin-top: 80px; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 760px) {
+    .page { grid-template-columns: 1fr; padding-top: 48px; }
+    .trace { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="trace" aria-hidden="true">
+    <svg viewBox="0 0 110 700" preserveAspectRatio="none">
+      <line class="axis" x1="16" y1="10" x2="16" y2="690"/>
+      <path class="actual" d="M60 10 C 52 60, 70 90, 58 140 S 44 210, 64 260 S 80 330, 62 380 S 40 450, 58 500 S 78 580, 66 630 S 52 670, 60 690"/>
+      <path class="pred" d="M62 10 C 54 62, 68 92, 57 142 S 46 212, 63 262 S 78 328, 61 382 S 42 452, 59 502 S 76 578, 65 632 S 54 672, 61 690"/>
+    </svg>
+  </aside>
+
+  <main>
+    <header class="intro">
+      <h1>FNU Ramyashree</h1>
+      <p class="role">Data Scientist / ML Engineer</p>
+      <p>I have 4+ years of experience building and deploying production ML systems in financial services and enterprise compliance. I am completing an M.S. in Data Science at Northeastern University (GPA 3.83) and graduate in May 2027.</p>
+      <p>My recent work spans LLM and RAG systems and explainable deep learning, including a first-author paper submitted to ACM SIGSPATIAL.</p>
+      <nav class="links" aria-label="Contact and profiles">
+        <a href="resume.pdf">Resume (PDF)</a>
+        <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
+        <a href="https://github.com/RamyashreeDS">GitHub</a>
+        <a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a>
+      </nav>
+    </header>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+
+      <article class="work">
+        <h3>MediGuide: an agentic AI patient discharge companion</h3>
+        <p class="meta">Project, April 2026</p>
+        <p>A fully local agentic RAG system that explains hospital discharge notes and monitors post-discharge vitals. It runs LLaMA 3.1 8B on-device through Ollama, so no patient data leaves the machine.</p>
+        <p>An agentic workflow classifies each question’s intent and routes it to the relevant knowledge sources. Hybrid BM25 and PubMedBERT retrieval searches 49,423 chunks from openFDA, MedlinePlus, PubMed, and PLABA, and every answer shows its source. It also includes readmission risk scoring and z-score anomaly detection on 7 days of vitals.</p>
+        <p><span class="result">MRR 0.576, Recall@5 0.55</span> on retrieval evaluation.</p>
+        <p class="tools">Python, LLaMA 3.1, Ollama, BM25, PubMedBERT, RAG</p>
+      </article>
+
+      <article class="work">
+        <h3>Cross-well pore pressure prediction with explainable ML</h3>
+        <p class="meta">Research Assistant, Northeastern University, September 2025 to present</p>
+        <p>An end-to-end ML system that predicts subsurface pore pressure across 21 wells and 267K+ samples. A Ridge stacking ensemble combines Random Forest, XGBoost, CNN, LSTM, and Transformer models.</p>
+        <p>I generated synthetic training data with VAE and diffusion models at 86% fidelity, and used SHAP and LIME to identify physics-informed features that act as spatial invariants for cross-well generalization.</p>
+        <p><span class="result">R² = 0.938 on a blind test well</span>, a 54% RMSE reduction over the best single model.</p>
+        <p class="tools">Python, PyTorch, XGBoost, scikit-learn, SHAP, LIME</p>
+      </article>
+
+      <article class="work">
+        <h3>Automated quarterly stress-testing pipeline</h3>
+        <p class="meta">Data Scientist, Société Générale, 2022 to 2025</p>
+        <p>I developed a large-scale ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact. I automated the quarterly stress-test pipeline with Databricks, Kedro, MLflow, and Azure, which significantly reduced execution time and made every run fully reproducible.</p>
+        <p>I also designed the Power BI dashboards used by the Asset Risk Committee for quarterly risk assessment.</p>
+        <p><span class="result">2024 Innovation Award</span> for this work.</p>
+        <p class="tools">Databricks, Kedro, MLflow, Azure, Power BI</p>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ul class="timeline">
+        <li><span class="when">Sep 2025 – Present</span><div><strong>Research Assistant</strong> <span class="org">Northeastern University, San Jose, CA</span></div></li>
+        <li><span class="when">Dec 2022 – Aug 2025</span><div><strong>Data Scientist</strong> <span class="org">Société Générale, Bengaluru, India</span><br>Built PrevIA, an ML challenger model for the Pricing team validating residual values across 6 European markets.</div></li>
+        <li><span class="when">Aug 2021 – Dec 2022</span><div><strong>Data Scientist</strong> <span class="org">Capgemini, Bengaluru, India</span><br>Built a classifier for SOX user identification with 93% accuracy, and automated data extraction from Oracle, MySQL, and PostgreSQL, cutting manual data preparation time by about 60%.</div></li>
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-h">
+      <h2 id="pub-h">Publications and presentations</h2>
+      <ul class="plain">
+        <li>Ramyashree et al. “Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026.</li>
+        <li>Ramyashree et al. “Cross-well Generalization of ML Models for Subsurface Pore Pressure Prediction: A Comparative Spatial Analysis with Explainability.” Submitted to ACM SIGSPATIAL 2026 (under review).</li>
+      </ul>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-h">
+      <h2 id="awards-h">Awards</h2>
+      <ul class="plain">
+        <li>Employee of the Year, Société Générale, 2023</li>
+        <li>Innovation Award, Société Générale, 2024</li>
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <ul class="plain">
+        <li>M.S. in Data Science, Northeastern University, expected May 2027 (GPA 3.83)</li>
+        <li>B.E. in Electronics &amp; Electrical Engineering, Vidhya Vikas Institute of Technology (VTU), India</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Based in San Jose, California. Open to relocating anywhere in the United States.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
