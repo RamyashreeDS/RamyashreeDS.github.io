@@ -138,20 +138,49 @@
   .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); }
   .panel { display: none; padding: 64px 0 96px; }
   .panel.active { display: block; }
+  .panel:focus { outline: none; }
   .panel > h2 { margin-bottom: 28px; }
-  .exp { border-top: 1px solid var(--line); padding: 26px 0; display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
-  .exp:last-child { border-bottom: 1px solid var(--line); }
-  .exp .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: 4px; }
+  .tl { position: relative; }
+  .tl::before { content: ""; position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+  .tl-line { position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to top, var(--ochre), var(--teal)); transform: scaleY(0); transform-origin: bottom; }
+  .tl.drawn .tl-line { transition: transform 1.4s cubic-bezier(.4,0,.2,1); transform: scaleY(1); }
+  .exp { position: relative; display: grid; grid-template-columns: 170px 30px 1fr; gap: 0; padding: 26px 0; }
+  .exp + .exp { border-top: 1px solid var(--line); }
+  .exp .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding: 4px 16px 0 0; }
+  .exp .when b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--ink); line-height: 1.1; margin-bottom: 2px; }
+  .node { position: relative; }
+  .node::after { content: ""; position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); transform: scale(0); }
+  .tl.drawn .node::after { transition: transform .35s ease-out, border-color .35s; transform: scale(1); border-color: var(--teal); }
+  .tl.drawn .exp.s1 .node::after { transition-delay: .05s; border-color: var(--ochre); }
+  .tl.drawn .exp.s2 .node::after { transition-delay: .6s; }
+  .tl.drawn .exp.s3 .node::after { transition-delay: 1.15s; background: var(--teal); }
+  .exp.cur .node::before { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; }
+  .tl.drawn .exp.cur .node::before { animation: pulse 2.4s ease-out 1.6s infinite; }
+  @keyframes pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+  .exp .body { padding-left: 14px; }
+  .exp .body > * { opacity: 0; transform: translateY(6px); }
+  .tl.drawn .exp .body > * { transition: opacity .5s ease-out, transform .5s ease-out; opacity: 1; transform: none; }
+  .tl.drawn .exp.s1 .body > * { transition-delay: .15s; }
+  .tl.drawn .exp.s2 .body > * { transition-delay: .7s; }
+  .tl.drawn .exp.s3 .body > * { transition-delay: 1.25s; }
+  .used { margin-top: 14px; }
+  .used .ul-lab { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin: 0 0 8px; }
+  .used .chips span { color: var(--teal); border-color: rgba(94,196,192,.35); background: rgba(94,196,192,.06); }
   .exp h3 { margin-bottom: 4px; }
   .exp .org { color: var(--muted); margin: 0 0 12px; }
   .exp ul { margin: 0; padding-left: 1.1em; }
   .exp li { margin-bottom: 8px; max-width: 66ch; }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-line, .node::after, .exp .body > * { transition: none !important; transform: none !important; opacity: 1 !important; }
+    .tl .node::after { border-color: var(--teal); }
+    .exp.cur .node::before { animation: none !important; }
+  }
   .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
   .hl { border-top: 1px solid var(--line); padding-top: 14px; }
   .hl .num { font-family: var(--serif); font-size: 2rem; color: var(--ochre); line-height: 1.1; }
   .hl p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 900px) { .exp { grid-template-columns: 1fr; gap: 4px; } .highlights, .projects { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .tl::before, .tl-line { left: 14px; } .exp { grid-template-columns: 30px 1fr; } .exp .when { grid-column: 2; grid-row: 1; padding: 0 0 6px 14px; } .exp .node { grid-column: 1; grid-row: 1 / span 2; } .exp .body { grid-column: 2; } .highlights, .projects { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .nav-in { flex-direction: column; align-items: flex-start; gap: 6px; }
     .hero, .about, .gdwrap { grid-template-columns: 1fr; }
@@ -185,7 +214,7 @@
       <div>
         <p class="label">data scientist &amp; ML engineer</p>
         <h1>FNU Ramyashree</h1>
-        <p class="role">I build machine learning systems people rely on, and I like knowing the math underneath them.</p>
+        <p class="role">I don’t stop until I understand why something works the way it does. I know the math behind the machine learning models I use, and I can build them from the ground up, including a transformer from scratch.</p>
         <div class="eq">\(q(x_t\mid x_0)=\mathcal{N}\!\big(\sqrt{\bar\alpha_t}\,x_0,\;(1-\bar\alpha_t)I\big)\)</div>
         <div class="hero-links">
           <a href="resume.pdf">Resume (PDF)</a>
@@ -224,26 +253,25 @@
   <section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="-1">
     <p class="label">professional experience</p>
     <h2>Where I have worked.</h2>
-    <div class="exp"><div class="when">Sep 2025 – Present</div><div>
-      <h3>Research Assistant</h3><p class="org">Northeastern University, San Jose, CA</p>
+    <div class="tl" id="tl"><div class="tl-line" aria-hidden="true"></div>
+      <div class="exp cur s3"><div class="when"><b>2025</b>Sep 2025 – Present</div><div class="node" aria-hidden="true"></div><div class="body"><h3>Research Assistant</h3><p class="org">Northeastern University, San Jose, CA</p>
       <ul>
         <li>Built an end-to-end ML system predicting subsurface pore pressure across 21 wells and 267K+ samples. A Ridge stacking ensemble (Random Forest, XGBoost, CNN, LSTM, Transformer) reached R² = 0.938 on a blind test well, a 54% RMSE reduction over the best single model.</li>
         <li>Generated synthetic training data with VAE and diffusion models at 86% fidelity, and applied SHAP and LIME to identify physics-informed features that act as spatial invariants for cross-well generalization.</li>
-      </ul></div></div>
-    <div class="exp"><div class="when">Dec 2022 – Aug 2025</div><div>
-      <h3>Data Scientist</h3><p class="org">Société Générale, Bengaluru, India · Employee of the Year 2023, Innovation Award 2024</p>
+      </ul><div class="used"><p class="ul-lab">skills used</p><div class="chips"><span>Python</span><span>PyTorch</span><span>Ridge Stacking</span><span>Random Forest</span><span>XGBoost</span><span>CNN</span><span>LSTM</span><span>Transformer</span><span>VAE</span><span>Diffusion Models</span><span>SHAP</span><span>LIME</span></div></div></div></div>
+      <div class="exp s2"><div class="when"><b>2022</b>Dec 2022 – Aug 2025</div><div class="node" aria-hidden="true"></div><div class="body"><h3>Data Scientist</h3><p class="org">Société Générale, Bengaluru, India · Employee of the Year 2023, Innovation Award 2024</p>
       <ul>
         <li>Developed a large-scale ML pipeline predicting vehicle residual values under stress scenarios across 7 European countries, projecting 5-year portfolio risk impact.</li>
         <li>Automated the quarterly stress-test pipeline with Databricks, Kedro, MLflow, and Azure, significantly reducing execution time and making every run fully reproducible. This was the basis for the 2024 Innovation Award.</li>
         <li>Built PrevIA, an ML challenger model for the ALD SA Pricing team validating residual values across 6 European markets, directly informing pricing decisions and enabling portfolio risk assessment at scale.</li>
         <li>Designed Power BI dashboards that drive quarterly risk assessment for the Asset Risk Committee.</li>
-      </ul></div></div>
-    <div class="exp"><div class="when">Aug 2021 – Dec 2022</div><div>
-      <h3>Data Scientist</h3><p class="org">Capgemini, Bengaluru, India</p>
+      </ul><div class="used"><p class="ul-lab">skills used</p><div class="chips"><span>Machine Learning</span><span>Deep Learning</span><span>Databricks</span><span>Kedro</span><span>MLflow</span><span>Azure</span><span>Power BI</span><span>Stress Testing</span><span>Risk Modeling</span><span>Challenger Models</span></div></div></div></div>
+      <div class="exp s1"><div class="when"><b>2021</b>Aug 2021 – Dec 2022</div><div class="node" aria-hidden="true"></div><div class="body"><h3>Data Scientist</h3><p class="org">Capgemini, Bengaluru, India</p>
       <ul>
         <li>Built a Random Forest and Logistic Regression classifier for SOX user identification with 93% accuracy, strengthening compliance reporting.</li>
         <li>Automated data extraction from Oracle, MySQL, and PostgreSQL, cutting manual data preparation time by about 60%.</li>
-      </ul></div></div>
+      </ul><div class="used"><p class="ul-lab">skills used</p><div class="chips"><span>Random Forest</span><span>Logistic Regression</span><span>SQL</span><span>Oracle</span><span>MySQL</span><span>PostgreSQL</span><span>Data Automation</span></div></div></div></div>
+    </div>
   </section>
 
   <section class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="-1">
@@ -327,7 +355,7 @@
     <p class="label">publications</p>
     <h2>Research.</h2>
     <ul class="pubs">
-      <li>Ramyashree et al. “Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026.</li>
+      <li>Ramyashree et al. “<a href="https://gsameetings.secure-platform.com/connects26/gallery/rounds/82026/details/21883" target="_blank" rel="noopener">Evaluating Cross-Well Generalization for Subsurface Pore Pressure Prediction Using Explainable ML</a>.” Presented at GSA Connects 2026, Geological Society of America Annual Meeting, Denver, CO, October 2026. <a href="https://gsameetings.secure-platform.com/connects26/gallery/rounds/82026/details/21883" target="_blank" rel="noopener">View abstract</a></li>
       <li>Ramyashree et al. “Cross-well Generalization of ML Models for Subsurface Pore Pressure Prediction: A Comparative Spatial Analysis with Explainability.” Submitted to ACM SIGSPATIAL 2026 (under review).</li>
     </ul>
   </section>
@@ -375,6 +403,8 @@
     window.scrollTo(0, 0);
     if (focus) document.getElementById(id).focus({ preventScroll: true });
     window.dispatchEvent(new Event("tabshown"));
+    const tl = document.getElementById("tl");
+    if (tl) { tl.classList.remove("drawn"); if (id === "experience") { void tl.offsetWidth; requestAnimationFrame(() => tl.classList.add("drawn")); } }
   }
   window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
   document.querySelector(".tabs").addEventListener("keydown", e => {
