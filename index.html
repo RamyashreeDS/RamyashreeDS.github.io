@@ -299,6 +299,7 @@
   .hero-links.small a { color: var(--muted); }
   .hero-links.small a:hover { color: var(--teal); }
   @media (prefers-reduced-motion: reduce) { .avail .dot { animation: none; } }
+  .role2 { font-size: 1.05rem !important; margin-top: -10px !important; font-style: italic; }
   .tl { position: relative; }
   .tl::before { content: ""; position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
   .tl-line { position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to top, var(--ochre), var(--teal)); transform: scaleY(0); transform-origin: bottom; }
@@ -359,7 +360,7 @@
   <div class="tabs" aria-label="Sections">
     <a class="tab" id="tab-home" href="#home" aria-controls="home">Home</a>
     <a class="tab" id="tab-experience" href="#experience" aria-controls="experience">Professional Experience</a>
-    <a class="tab" id="tab-projects" href="#projects" aria-controls="projects">Academic Projects</a>
+    <a class="tab" id="tab-projects" href="#projects" aria-controls="projects">Featured Projects</a>
     <a class="tab" id="tab-math" href="#math" aria-controls="math">Math I Decoded</a>
     <a class="tab" id="tab-publications" href="#publications" aria-controls="publications">Publications</a>
     <a class="tab" id="tab-skills" href="#skills" aria-controls="skills">Skill Sets</a>
@@ -372,10 +373,11 @@
     <header class="hero" id="top">
       <canvas class="hero-bg" id="herobg" aria-hidden="true"></canvas>
       <div>
-        <p class="avail"><span class="dot" aria-hidden="true"></span>Open to Data Scientist and ML Engineer roles from June 2027</p>
-        <p class="label">data scientist &amp; ML engineer</p>
+        <p class="avail"><span class="dot" aria-hidden="true"></span>Open to full-time roles from June 2027</p>
+        <p class="label">Data Scientist | ML &amp; Generative AI Engineer</p>
         <h1>FNU Ramyashree</h1>
-        <p class="role">I don’t stop until I understand <span class="hl-w">why something works</span> the way it does. I know <span class="hl-w">the math behind the machine learning models</span> I use, and I can build them from the ground up, including <span class="hl-t">a transformer from scratch</span>.</p>
+        <p class="role">Data scientist with <span class="hl-w">4+ years of industry experience</span> building <span class="hl-w">production machine learning systems</span>. Currently pursuing an <span class="hl-w">M.S. in Data Science at Northeastern University</span>, working on <span class="hl-t">explainable AI</span>, <span class="hl-t">deep learning</span>, and <span class="hl-t">LLM-powered applications</span>.</p>
+        <p class="role role2">I enjoy understanding how models work, from the underlying mathematics to real-world deployment.</p>
                 <div class="hero-cta">
           <a class="btn-p" href="#projects">View my work</a>
           <a class="btn-s" href="resume.pdf">Download resume</a>
@@ -389,10 +391,10 @@
       <aside class="glance" aria-labelledby="glance-h">
         <p class="glance-lab" id="glance-h">At a glance</p>
         <div class="kpis">
-          <a class="kpi" href="#experience"><b data-to="4" data-suffix="+">0</b><span>years building production ML in banking and consulting</span></a>
-          <a class="kpi" href="#experience"><b data-to="60" data-prefix="~" data-suffix="%">0</b><span>less manual data preparation through automation at Capgemini</span></a>
-          <a class="kpi" href="#projects"><b data-to="0.938" data-dec="3">0</b><span>R² on a blind test well in my research</span></a>
-          <a class="kpi" href="#experience"><b data-to="2">0</b><span>awards at Société Générale: Employee of the Year and Innovation Award</span></a>
+          <a class="kpi" href="#experience"><b data-to="4" data-suffix="+">4+</b><span>years of industry experience in production ML</span></a>
+          <a class="kpi" href="#skills"><b data-to="3.83" data-dec="2" data-suffix="/4">3.83/4</b><span>graduate GPA, M.S. Data Science</span></a>
+          <a class="kpi" href="#projects"><b data-to="0.938" data-dec="3">0.938</b><span>R² on a blind test well in my research</span></a>
+          <a class="kpi" href="#experience"><b data-to="2" data-suffix=" awards">2 awards</b><span>Employee of the Year and Innovation Award, Société Générale</span></a>
         </div>
         <div class="where">
           <p class="glance-lab">Experience at</p>
@@ -402,7 +404,7 @@
           <div><dt>Looking for</dt><dd>Data Scientist and ML Engineer roles</dd></div>
           <div><dt>Available</dt><dd>Full-time from June 2027 (M.S. graduation May 2027)</dd></div>
           <div><dt>Location</dt><dd>San Jose, CA, open to relocating anywhere in the US</dd></div>
-          <div><dt>Work authorization</dt><dd>F-1 STEM OPT</dd></div>
+          <div><dt>Work authorization</dt><dd>Currently F-1; eligible for OPT after graduation, with the 24-month STEM OPT extension</dd></div>
         </dl>
         <div class="cta"><a class="btn-p" href="resume.pdf">Download resume</a><a class="btn-s" href="mailto:ramyashreesde96@gmail.com">Email me</a></div>
       </aside>
@@ -463,7 +465,7 @@
   </section>
 
   <section class="panel" id="projects">
-    <p class="label">academic projects</p>
+    <p class="label">featured projects</p>
     <h2>Things I have built.</h2>
 
     <article class="proj">
@@ -541,6 +543,7 @@
   <section class="panel" id="math">
     <p class="label">math I decoded</p>
     <h2>The equations behind the models.</h2>
+    <p class="lede">Machine learning from first principles: the intuition, the math, and interactive experiments you can run.</p>
     
     <div class="demo">
       <h3>Diffusion, visualized</h3>
@@ -550,7 +553,7 @@
         <figcaption class="viz-cap"><span id="tlabel">t = 1000</span><span>noise <b>→</b> signal</span></figcaption>
         
       </figure><div>
-          <p>This is a diffusion model’s reverse process, removing noise step by step until a clean signal appears. I used diffusion models and a VAE to generate synthetic training data for my pore-pressure research, at <span class="hl-t">86% fidelity</span> to the real data.</p>
+          <p>This animation plays the <b>forward noising process</b> in reverse to illustrate how signal and noise mix at each step. A trained diffusion model does not know the noise in advance: it <b>learns</b> the reverse process by predicting the added noise at each step, using the training objective below. I used diffusion models and a VAE to generate synthetic training data for my pore-pressure research, at <span class="hl-t">86% fidelity</span> to the real data.</p>
           <p>At each step, \(x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon\). As \(\bar\alpha_t\) moves toward 1, the noise term shrinks and the original signal \(x_0\) returns.</p></div>
       </div>
     </div>
@@ -638,7 +641,7 @@
           <p>The reparameterization \(z=\mu+\sigma\odot\varepsilon\) keeps sampling differentiable.</p></div>
         <div class="note"><h3>Diffusion training objective</h3><p class="where">Synthetic data generation in my research</p>
           <div class="eqb">$$\bar\alpha_t=\prod_{s=1}^{t}(1-\beta_s),\qquad \mathcal{L}=\mathbb{E}_{x_0,\varepsilon,t}\left\lVert\varepsilon-\varepsilon_\theta(x_t,t)\right\rVert^2$$</div>
-          <p>The network learns to predict the added noise. The animation at the top runs this process in reverse.</p></div>
+          <p>The network learns to predict the added noise, which lets it run the process in reverse and generate new samples.</p></div>
         <div class="note"><h3>BM25 scoring</h3><p class="where">Keyword half of MediGuide’s hybrid retrieval</p>
           <div class="eqb">$$\sum_{q_i\in Q}\operatorname{IDF}(q_i)\,\frac{f(q_i,D)\,(k_1+1)}{f(q_i,D)+k_1\!\left(1-b+b\,\frac{|D|}{\operatorname{avgdl}}\right)}$$</div>
           <p>\(k_1\) saturates term frequency, and \(b\) penalizes longer documents.</p></div>
@@ -925,7 +928,7 @@
     const to = +el.dataset.to, dec = +(el.dataset.dec || 0), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
     const fmt = v => pre + v.toFixed(dec) + suf;
     if (reduce) { el.textContent = fmt(to); return; }
-    const t0 = performance.now(), dur = 1200;
+    el.textContent = fmt(0); const t0 = performance.now(), dur = 1200;
     const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
