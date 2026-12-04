@@ -285,6 +285,20 @@
   .orgtext h3 { margin-bottom: 2px; }
   .orgtext .org { margin: 0; }
   .orgrow + .impact { margin-top: 12px; }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(closest-side at 25% 45%, rgba(94,196,192,.12), transparent), radial-gradient(closest-side at 78% 35%, rgba(230,168,79,.08), transparent); }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .85;
+    -webkit-mask-image: radial-gradient(ellipse at 40% 50%, #000 55%, transparent 85%); mask-image: radial-gradient(ellipse at 40% 50%, #000 55%, transparent 85%); }
+  .avail { display: inline-flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--ink); background: rgba(94,196,192,.08); border: 1px solid rgba(94,196,192,.35); border-radius: 999px; padding: 6px 14px; margin: 0 0 18px; }
+  .avail .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(94,196,192,.6); animation: ping 2s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(94,196,192,.55); } 100% { box-shadow: 0 0 0 10px rgba(94,196,192,0); } }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-cta .btn-p, .hero-cta .btn-s { padding: 12px 22px; font-size: 1rem; }
+  .hero-links.small { margin-top: 18px; font-size: .92rem; font-weight: 400; }
+  .hero-links.small a { color: var(--muted); }
+  .hero-links.small a:hover { color: var(--teal); }
+  @media (prefers-reduced-motion: reduce) { .avail .dot { animation: none; } }
   .tl { position: relative; }
   .tl::before { content: ""; position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
   .tl-line { position: absolute; left: 184px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to top, var(--ochre), var(--teal)); transform: scaleY(0); transform-origin: bottom; }
@@ -356,15 +370,20 @@
 <main id="main" class="wrap">
   <section class="panel" id="home" style="padding-top:0">
     <header class="hero" id="top">
+      <canvas class="hero-bg" id="herobg" aria-hidden="true"></canvas>
       <div>
+        <p class="avail"><span class="dot" aria-hidden="true"></span>Open to Data Scientist and ML Engineer roles from June 2027</p>
         <p class="label">data scientist &amp; ML engineer</p>
         <h1>FNU Ramyashree</h1>
         <p class="role">I don’t stop until I understand <span class="hl-w">why something works</span> the way it does. I know <span class="hl-w">the math behind the machine learning models</span> I use, and I can build them from the ground up, including <span class="hl-t">a transformer from scratch</span>.</p>
-                <div class="hero-links">
-          <a href="resume.pdf">Resume (PDF)</a>
+                <div class="hero-cta">
+          <a class="btn-p" href="#projects">View my work</a>
+          <a class="btn-s" href="resume.pdf">Download resume</a>
+        </div>
+        <div class="hero-links small">
           <a href="https://github.com/RamyashreeDS">GitHub</a>
           <a href="https://www.linkedin.com/in/ramyashree-fnu-5b9963145/">LinkedIn</a>
-          <a href="mailto:ramyashreesde96@gmail.com">Email</a>
+          <a href="mailto:ramyashreesde96@gmail.com">ramyashreesde96@gmail.com</a>
         </div>
       </div>
       <aside class="glance" aria-labelledby="glance-h">
@@ -910,6 +929,35 @@
     const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
+})();
+</script>
+<script>
+(function () {
+  const cv = document.getElementById("herobg"); if (!cv) return;
+  const ctx = cv.getContext("2d"), host = cv.parentElement;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [];
+  function size() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, Math.max(28, W * H / 14000)));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, g: Math.random() < .12 }));
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const teal = css("--teal"), ochre = css("--ochre"), R = 150;
+    for (const p of pts) { if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; } }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < R) { ctx.strokeStyle = (a.g || b.g) ? ochre : teal; ctx.globalAlpha = (1 - d / R) * ((a.g || b.g) ? .5 : .28); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const p of pts) { ctx.globalAlpha = p.g ? .95 : .7; ctx.fillStyle = p.g ? ochre : teal; ctx.beginPath(); ctx.arc(p.x, p.y, p.g ? 2.6 : 1.7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); frame();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { size(); if (reduce) frame(); }, 150); });
 })();
 </script>
 </body>
